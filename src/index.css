@@ -1,0 +1,160 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --page-bg: #0b1220;
+  --page-text: #e5e7eb;
+  --page-muted: #94a3b8;
+}
+
+:root.light {
+  color-scheme: light;
+  --page-bg: #f8fafc;
+  --page-text: #0f172a;
+  --page-muted: #475569;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(148, 163, 184, 0.08), transparent 34%),
+    linear-gradient(180deg, #0f172a 0%, #0b1220 48%, #020617 100%);
+  color: var(--page-text);
+  font-family: 'Public Sans', sans-serif;
+  line-height: 1.5;
+}
+
+:root.light body {
+  background: linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(148, 163, 184, 0.24);
+  color: #ffffff;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(148, 163, 184, 0.08);
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.28);
+}
+
+@layer base {
+  * {
+    @apply border-slate-800;
+  }
+
+  body {
+    @apply antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-slate-500/40;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Manrope', sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto max-w-7xl px-3 sm:px-4 md:px-6 lg:px-8;
+  }
+
+  .surface-panel {
+    @apply rounded-xl border border-slate-800 bg-slate-900/80 shadow-card sm:rounded-2xl;
+  }
+
+  .surface-panel-strong {
+    @apply rounded-xl border border-slate-800 bg-slate-950/90 shadow-card sm:rounded-2xl;
+  }
+
+  .surface-subtle {
+    @apply rounded-lg border border-slate-800 bg-slate-950/80 sm:rounded-xl;
+  }
+
+  .surface-soft {
+    @apply rounded-lg border border-slate-800 bg-slate-900/60 sm:rounded-xl;
+  }
+
+  .eyebrow {
+    @apply text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-slate-500;
+  }
+
+  .eyebrow-strong {
+    @apply text-[0.68rem] font-semibold uppercase tracking-[0.22em] text-slate-400;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-slate-100 px-3.5 py-2.5 text-[0.8125rem] font-medium text-slate-950 transition-colors duration-150 hover:bg-white disabled:cursor-not-allowed disabled:opacity-60 sm:rounded-xl sm:px-4 sm:py-3 sm:text-sm;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-700 bg-slate-900/80 px-3.5 py-2.5 text-[0.8125rem] font-medium text-slate-100 transition-colors duration-150 hover:border-slate-600 hover:bg-slate-800/80 sm:rounded-xl sm:px-4 sm:py-3 sm:text-sm;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-slate-800 bg-transparent px-3.5 py-2.5 text-[0.8125rem] font-medium text-slate-300 transition-colors duration-150 hover:border-slate-700 hover:bg-slate-900/70 hover:text-slate-100 sm:rounded-xl sm:px-4 sm:py-3 sm:text-sm;
+  }
+
+  .icon-button {
+    @apply inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900/80 text-slate-200 transition-colors duration-150 hover:border-slate-700 hover:bg-slate-800/80 sm:h-11 sm:w-11 sm:rounded-xl;
+  }
+
+  .field-label {
+    @apply block text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-slate-500;
+  }
+
+  .field-input {
+    @apply w-full rounded-lg border border-slate-800 bg-slate-950/90 px-3.5 py-2.5 text-[0.875rem] text-slate-100 outline-none transition-colors duration-150 placeholder:text-slate-600 focus:border-slate-600 focus:ring-2 focus:ring-slate-700/30 sm:rounded-xl sm:px-4 sm:py-3 sm:text-sm;
+  }
+
+  .field-textarea {
+    @apply w-full rounded-lg border border-slate-800 bg-slate-950/90 px-3.5 py-3 text-[0.875rem] text-slate-100 outline-none transition-colors duration-150 placeholder:text-slate-600 focus:border-slate-600 focus:ring-2 focus:ring-slate-700/30 leading-6 sm:rounded-xl sm:px-4 sm:py-3.5 sm:text-sm;
+  }
+
+  .meta-chip {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-slate-700 bg-slate-900/80 px-2 py-1.5 text-[0.62rem] font-medium uppercase tracking-[0.14em] text-slate-300 sm:gap-2 sm:rounded-lg sm:px-3 sm:py-2 sm:text-[0.68rem] sm:tracking-[0.16em];
+  }
+
+  .stat-card {
+    @apply rounded-lg border border-slate-800 bg-slate-950/80 p-4 sm:rounded-xl sm:p-5;
+  }
+
+  .list-row {
+    @apply rounded-lg border border-slate-800 bg-slate-950/80 sm:rounded-xl;
+  }
+
+  .skeleton-block {
+    @apply rounded-lg border border-slate-800 bg-slate-900/70 sm:rounded-xl;
+  }
+}
