@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Light mode (default) ─── */
+:root {
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --primary: 200 80% 54%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 215 16% 47%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 210 40% 93%;
+  --muted-foreground: 215 16% 47%;
+  --accent: 357 82% 45%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 214 32% 88%;
+  --input: 210 40% 96%;
+  --ring: 200 80% 54%;
+  --radius: 0.375rem;
+}
+
+/* ─── Dark mode ─── */
+.dark {
+  --background: 230 21% 8%;
+  --foreground: 0 0% 100%;
+  --card: 230 24% 12%;
+  --card-foreground: 0 0% 100%;
+  --popover: 230 24% 12%;
+  --popover-foreground: 0 0% 100%;
+  --primary: 200 80% 54%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 252 4% 45%;
+  --secondary-foreground: 0 0% 98%;
+  --muted: 224 7% 38%;
+  --muted-foreground: 240 5% 84%;
+  --accent: 357 82% 45%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 230 24% 20%;
+  --input: 230 24% 16%;
+  --ring: 200 80% 54%;
+}
+
+body {
+  font-family: 'Imprima', Arial, Helvetica, sans-serif;
+  background-color: #dde3ea;
+  color: #1e293b;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dark body {
+  background-color: #121218;
+  color: #fff;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.9); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+@keyframes pulse {
+  0%   { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(58, 169, 215, 0.7); }
+  70%  { transform: scale(1);    box-shadow: 0 0 0 10px rgba(58, 169, 215, 0); }
+  100% { transform: scale(0.95); box-shadow: 0 0 0 0  rgba(58, 169, 215, 0); }
+}
+
+@keyframes slide-down {
+  from { transform: translate(-50%, -100%); opacity: 0; }
+  to   { transform: translate(-50%, 0);     opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* ─── Custom component classes ─── */
+@layer components {
+  .navbar {
+    @apply bg-[#f0f4f8] dark:bg-[#121218] text-gray-900 dark:text-white sticky top-0 z-50;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .navbar-search {
+    @apply bg-[#e2e8f0] dark:bg-[#17171f] border-[#c8d3dd] dark:border-[#2f2f4c] border rounded-md text-gray-900 dark:text-gray-300;
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    min-width: 120px;
+    max-width: 100%;
+  }
+
+  @media (min-width: 768px) {
+    .navbar-search {
+      font-size: 0.75rem;
+    }
+  }
+
+  @supports (-webkit-touch-callout: none) {
+    .navbar-search {
+      font-size: 16px !important;
+      -webkit-appearance: none;
+      border-radius: 6px;
+    }
+    @media (min-width: 768px) {
+      .navbar-search {
+        font-size: 0.75rem !important;
+      }
+    }
+  }
+
+  .btn-primary {
+    @apply bg-[#3aa9d7] text-white px-4 py-2 rounded-md hover:bg-[#3c72bb] transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply bg-[#ba2c38] text-white px-4 py-2 rounded-md hover:bg-[#713534] transition-all duration-300;
+  }
+
+  .episode-card {
+    @apply bg-[#f0f4f8] dark:bg-[#17171f] p-2 rounded-md overflow-hidden border border-[#c8d3dd] dark:border-[#2f2f4c] hover:border-[#3aa9d7] transition-all duration-300;
+  }
+
+  .episode-card-image {
+    @apply relative overflow-hidden rounded-md;
+  }
+
+  .episode-badge {
+    @apply absolute top-2 right-2 bg-gray-800/90 dark:bg-[#17171f]/90 text-white text-xs px-2 py-0.5 rounded z-10;
+  }
+
+  .episode-badge-quality {
+    @apply absolute bottom-2 left-2 bg-[#3aa9d7] text-white text-xs px-2 py-0.5 rounded z-10;
+  }
+
+  .category-badge {
+    @apply absolute top-2 left-2 bg-[#ba2c38] text-white text-xs px-2 py-0.5 rounded z-10;
+  }
+
+  .section-title {
+    @apply text-base md:text-lg font-bold text-gray-900 dark:text-white border-l-4 border-[#3aa9d7] pl-2;
+  }
+
+  .main-container {
+    @apply max-w-7xl mx-auto px-2 md:px-4;
+  }
+
+  .content-header {
+    @apply flex items-center justify-between;
+  }
+
+  .view-all {
+    @apply text-xs text-[#3aa9d7] hover:underline;
+  }
+
+  .sidebar-box {
+    @apply bg-gray-100 dark:bg-[#17171f] rounded-md p-4 mb-5;
+  }
+
+  .sidebar-title {
+    @apply text-base font-bold text-gray-900 dark:text-white border-l-4 border-[#3aa9d7] pl-2;
+  }
+
+  .tab-button {
+    @apply text-xs px-3 py-1 rounded focus:outline-none;
+  }
+
+  .tab-button-active {
+    @apply bg-[#3aa9d7] text-white;
+  }
+
+  .tab-button-inactive {
+    @apply bg-gray-200 dark:bg-[#2f2f4c] text-gray-700 dark:text-white hover:bg-[#3aa9d7]/70 hover:text-white;
+  }
+
+  .rating-stars {
+    @apply flex text-yellow-400;
+  }
+
+  .play-icon {
+    @apply absolute right-2 bottom-2 text-white bg-black/50 rounded-full p-1 z-10;
+  }
+
+  .social-btn {
+    @apply flex items-center justify-center space-x-2 text-white py-2 px-3 rounded text-sm transition-colors duration-200;
+  }
+
+  .fade-in    { animation: fadeIn  0.3s ease-in-out; }
+  .scale-in   { animation: scaleIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+  .pulse-animation    { animation: pulse 2s infinite; }
+  .animate-slide-up   { animation: slide-up   0.3s ease-out; }
+  .animate-slide-down { animation: slide-down 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+  .custom-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: #3aa9d7 #e2e8f0;
+  }
+  .dark .custom-scrollbar {
+    scrollbar-color: #3aa9d7 #1a1a2e;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: #e2e8f0;
+    border-radius: 3px;
+  }
+  .dark .custom-scrollbar::-webkit-scrollbar-track {
+    background: #1a1a2e;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #3aa9d7;
+    border-radius: 3px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #2f8ab3;
+  }
+}
+
+/* ─── Utilities ─── */
+@layer utilities {
+  .line-clamp-1 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    max-width: 100%;
+  }
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    max-width: 100%;
+  }
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    max-width: 100%;
+  }
+}
+
+/* ─── Smooth theme transitions on interactive elements ─── */
+*, *::before, *::after {
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: 0.2s;
+  transition-timing-function: ease;
+}
+/* Exclude animations and transforms from the global transition */
+.animate-spin, .animate-pulse, .transition-transform, .group-hover\:scale-105 {
+  transition-property: transform, opacity;
+}
