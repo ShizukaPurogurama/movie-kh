@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { PWAInstallButton } from './PWAInstallButton';
+import { siteConfig } from '../config/site';
 
 export const Footer = () => {
   return (
@@ -23,12 +24,12 @@ export const Footer = () => {
         <div className="py-3 text-center">
           <Link to="/">
             <img
-              src="/kh-donghua-logo.png"
-              className="h-8 w-auto"
+              src={siteConfig.logoPath}
+              className="h-8 w-auto inline-block"
               width={120}
               height={32}
               decoding="async"
-              alt="KH-DONGHUA"
+              alt={siteConfig.name}
             />
           </Link>
           
@@ -39,10 +40,10 @@ export const Footer = () => {
           </div>
           
           <p className="text-center text-sm text-gray-400">
-            Copyright © 2025 KH-DONGHUA – Chinese/Donghua Anime Stream. All Rights Reserved
+            Copyright © {siteConfig.copyright.year} {siteConfig.name} – {siteConfig.copyright.text}. All Rights Reserved
           </p>
           <p className="text-center text-xs text-gray-500 mt-2">
-            Disclaimer: This site KH-DONGHUA – Chinese/Donghua Anime Stream does not store any files on its server. All contents are provided by non-affiliated third parties.
+            Disclaimer: This site {siteConfig.name} does not store any files on its server. All contents are provided by non-affiliated third parties.
           </p>
         </div>
       </div>

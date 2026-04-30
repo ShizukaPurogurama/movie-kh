@@ -105,7 +105,7 @@ export const Home = () => {
             <span>Join Whatsaap Channel</span>
           </a>
           <a
-            href="https://t.me/kh_Donghua_1"
+            href="https://t.me/kh_movie_1"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-secondary flex items-center space-x-1 text-xs py-1.5 px-2"
@@ -121,7 +121,7 @@ export const Home = () => {
           <div className="content-header">
             <div className="flex items-center justify-between mb-2">
               <h2 className="section-title">Latest Release</h2>
-              <Link to="/latest-releases" className="text-donghua-blue text-xs font-normal hover:underline">View All</Link>
+              <Link to="/latest-releases" className="text-brand-blue text-xs font-normal hover:underline">View All</Link>
             </div>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -148,13 +148,13 @@ export const Home = () => {
           <div className="content-header">
             <div className="flex items-center justify-between mb-2">
               <h2 className="section-title">Popular Series</h2>
-              <Link to="/popular-series" className="text-donghua-blue text-xs font-normal hover:underline">View All</Link>
+              <Link to="/popular-series" className="text-brand-blue text-xs font-normal hover:underline">View All</Link>
             </div>
           </div>
           <div className="space-y-2.5">
             {popularSeries.map((series) => (
-              <div key={series.seriesId} className="bg-gray-100 dark:bg-donghua-cardbg p-2 rounded-md flex space-x-2.5">
-                <Link to={`/anime/${generateSlug(series.title)}`} className="flex-shrink-0 w-20">
+              <div key={series.seriesId} className="bg-gray-100 dark:bg-brand-cardbg p-2 rounded-md flex space-x-2.5">
+                <Link to={`/Movie/${generateSlug(series.title)}`} className="flex-shrink-0 w-20">
                   <div className="relative aspect-w-2 aspect-h-3">
                 <img
                   src={series.image}
@@ -165,7 +165,7 @@ export const Home = () => {
                 </Link>
                 <div className="flex-grow min-w-0">
                   <h3 className="text-sm text-gray-900 dark:text-white line-clamp-2 mb-1.5">
-                    <Link to={`/anime/${generateSlug(series.title)}`} className="hover:text-donghua-blue">
+                    <Link to={`/Movie/${generateSlug(series.title)}`} className="hover:text-brand-blue">
                       {series.title}
                     </Link>
                   </h3>
@@ -181,13 +181,13 @@ export const Home = () => {
           <div className="content-header">
             <div className="flex items-center justify-between mb-2">
               <h2 className="section-title">New Series</h2>
-              <Link to="/newest" className="text-donghua-blue text-xs font-normal hover:underline">View All</Link>
+              <Link to="/newest" className="text-brand-blue text-xs font-normal hover:underline">View All</Link>
             </div>
           </div>
           <div className="space-y-2.5">
             {newSeries.map((series) => (
-              <div key={series.seriesId} className="bg-gray-100 dark:bg-donghua-cardbg p-2 rounded-md flex space-x-2.5">
-                <Link to={`/anime/${generateSlug(series.title)}`} className="flex-shrink-0 w-20">
+              <div key={series.seriesId} className="bg-gray-100 dark:bg-brand-cardbg p-2 rounded-md flex space-x-2.5">
+                <Link to={`/Movie/${generateSlug(series.title)}`} className="flex-shrink-0 w-20">
                   <div className="relative aspect-w-2 aspect-h-3">
                     <img
                       src={series.image}
@@ -198,7 +198,7 @@ export const Home = () => {
                 </Link>
                 <div className="flex-grow min-w-0">
                   <h3 className="text-sm text-gray-900 dark:text-white line-clamp-2 mb-1.5">
-                    <Link to={`/anime/${generateSlug(series.title)}`} className="hover:text-donghua-blue">
+                    <Link to={`/Movie/${generateSlug(series.title)}`} className="hover:text-brand-blue">
                       {series.title}
                     </Link>
                 </h3>
@@ -227,7 +227,7 @@ export const Home = () => {
               <span>Facebook</span>
             </a>
             <a
-              href="https://t.me/kh_Donghua_1"
+              href="https://t.me/kh_movie_1"
               target="_blank"
               rel="noopener noreferrer"
               className="social-btn bg-[#0088cc] hover:bg-[#0088cc]/80"

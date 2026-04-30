@@ -19,7 +19,7 @@ export const Spinner = ({ size = 'medium', withPulse = false }: SpinnerProps) =>
 
   return (
     <div className={`${withPulse ? 'animate-pulse' : ''} flex items-center justify-center`}>
-      <div className={`${getSizeClasses()} border-4 border-t-donghua-blue border-r-donghua-blue/30 border-b-donghua-blue/10 border-l-donghua-blue/60 rounded-full animate-spin`}></div>
+      <div className={`${getSizeClasses()} border-4 border-t-brand-blue border-r-brand-blue/30 border-b-brand-blue/10 border-l-brand-blue/60 rounded-full animate-spin`}></div>
     </div>
   );
 };

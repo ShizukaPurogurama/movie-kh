@@ -233,7 +233,7 @@ export const EpisodePage = () => {
     episodeNumber: currentEpisode.episodeNumber,
     episodeCode: `[${currentEpisode.episodeId}]`,
     quality: currentSeries.badges[0]?.quality || '4K',
-    type: currentSeries.badges[0]?.type || 'DONGHUA',
+    type: currentSeries.badges[0]?.type || 'movie',
     releaseDate: new Date(currentEpisode.updatedAt).toLocaleDateString('en-US', {
       month: 'long', day: 'numeric', year: 'numeric'
     }),
@@ -265,7 +265,7 @@ export const EpisodePage = () => {
       <div className="flex flex-col items-center justify-center h-96">
         <p className="text-red-500">Error loading content. Please try again later.</p>
         <p className="text-gray-400 mt-2">URL: {location.pathname}</p>
-        <Link to="/" className="text-donghua-blue mt-4 hover:underline">
+        <Link to="/" className="text-brand-blue mt-4 hover:underline">
           Return to Home
         </Link>
       </div>
@@ -278,7 +278,7 @@ export const EpisodePage = () => {
       <div className="flex flex-col items-center justify-center h-96">
         <p className="text-yellow-500">No series or episode data found for this URL.</p>
         <p className="text-gray-400 mt-2">URL: {location.pathname}</p>
-        <Link to="/" className="text-donghua-blue mt-4 hover:underline">
+        <Link to="/" className="text-brand-blue mt-4 hover:underline">
           Return to Home
         </Link>
       </div>
@@ -340,11 +340,11 @@ export const EpisodePage = () => {
         <>
           {/* Breadcrumb navigation */}
           <nav className="text-xs text-gray-400 mb-3">
-            <Link to="/" className="hover:text-donghua-blue">Home</Link> {' > '}
-            <Link to={`/anime/${sanitizeForUrl(episodeData.seriesTitle)}`} className="hover:text-donghua-blue">
+            <Link to="/" className="hover:text-brand-blue">Home</Link> {' > '}
+            <Link to={`/Movie/${sanitizeForUrl(episodeData.seriesTitle)}`} className="hover:text-brand-blue">
               {episodeData.seriesTitle}
             </Link> {' > '}
-            <span className="text-donghua-blue">Episode {episodeData.episodeNumber} English Sub</span>
+            <span className="text-brand-blue">Episode {episodeData.episodeNumber} English Sub</span>
           </nav>
 
       {/* Episode title and series info */}
@@ -378,7 +378,7 @@ export const EpisodePage = () => {
       {/* Video player section */}
       <div className="flex flex-col xl:flex-row gap-4">
         {/* Video player container - left side */}
-        <div className={`relative video-container w-full xl:w-3/4 bg-slate-100 dark:bg-[#1a1a2e] rounded overflow-hidden mb-4 ${isCinemaMode ? 'z-40 ring-1 ring-donghua-blue/60 shadow-2xl shadow-black/70' : ''}`}>
+        <div className={`relative video-container w-full xl:w-3/4 bg-slate-100 dark:bg-[#1a1a2e] rounded overflow-hidden mb-4 ${isCinemaMode ? 'z-40 ring-1 ring-brand-blue/60 shadow-2xl shadow-black/70' : ''}`}>
           <div className="relative w-full" style={{ paddingTop: '56.25%' }}>
             {videoLoading && (
               <div className="absolute inset-0 flex items-center justify-center bg-black/40 z-10">
@@ -433,7 +433,7 @@ export const EpisodePage = () => {
             {/* Server selection */}
             <div className="w-full">
               <select
-                className="bg-gray-100 dark:bg-[#13131f] text-gray-900 dark:text-white text-xs py-2 px-3 rounded border border-gray-200 dark:border-gray-800 w-full focus:border-donghua-blue focus:outline-none"
+                className="bg-gray-100 dark:bg-[#13131f] text-gray-900 dark:text-white text-xs py-2 px-3 rounded border border-gray-200 dark:border-gray-800 w-full focus:border-brand-blue focus:outline-none"
                 onChange={(e) => {
                   const newServerId = parseInt(e.target.value);
                   if (!newServerId) return;
@@ -471,7 +471,7 @@ export const EpisodePage = () => {
 
               <button
                 onClick={() => setActiveDialog('light')}
-                className="text-gray-700 dark:text-white hover:text-donghua-blue flex items-center text-xs bg-gray-100 dark:bg-[#13131f] px-3 py-2 rounded border border-gray-200 dark:border-gray-800 hover:border-donghua-blue transition-colors"
+                className="text-gray-700 dark:text-white hover:text-brand-blue flex items-center text-xs bg-gray-100 dark:bg-[#13131f] px-3 py-2 rounded border border-gray-200 dark:border-gray-800 hover:border-brand-blue transition-colors"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3 sm:h-4 sm:w-4 mr-1 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor">
                   <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
@@ -504,12 +504,12 @@ export const EpisodePage = () => {
               placeholder="Search episodes..."
               value={episodeSearchQuery}
               onChange={(e) => setEpisodeSearchQuery(e.target.value)}
-              className="w-full bg-gray-100 dark:bg-[#13131f] text-gray-900 dark:text-white text-xs py-2 px-3 rounded border border-gray-200 dark:border-gray-800 focus:border-donghua-blue focus:outline-none placeholder-gray-500"
+              className="w-full bg-gray-100 dark:bg-[#13131f] text-gray-900 dark:text-white text-xs py-2 px-3 rounded border border-gray-200 dark:border-gray-800 focus:border-brand-blue focus:outline-none placeholder-gray-500"
             />
             <select
               value={episodeSortOrder}
               onChange={(e) => setEpisodeSortOrder(e.target.value as 'asc' | 'desc')}
-              className="w-full bg-gray-100 dark:bg-[#13131f] text-gray-900 dark:text-white text-xs py-2 px-3 rounded border border-gray-200 dark:border-gray-800 focus:border-donghua-blue focus:outline-none"
+              className="w-full bg-gray-100 dark:bg-[#13131f] text-gray-900 dark:text-white text-xs py-2 px-3 rounded border border-gray-200 dark:border-gray-800 focus:border-brand-blue focus:outline-none"
             >
               <option value="asc">Episode: Ascending (1 → Latest)</option>
               <option value="desc">Episode: Descending (Latest → 1)</option>
@@ -524,7 +524,7 @@ export const EpisodePage = () => {
                   to={`/${sanitizeForUrl(episodeData.seriesTitle)}-episode-${episode.episodeNumber}`}
                   className={`block p-3 rounded transition-colors duration-200 ${
                     currentEpisode?.episodeId === episode.episodeId
-                      ? 'bg-donghua-blue text-white shadow-md'
+                      ? 'bg-brand-blue text-white shadow-md'
                       : 'hover:bg-gray-200 dark:hover:bg-[#13131f] text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                   }`}
                   onClick={() => {
@@ -556,7 +556,7 @@ export const EpisodePage = () => {
                 {episodeSearchQuery && (
                   <button
                     onClick={() => setEpisodeSearchQuery('')}
-                    className="mt-2 text-donghua-blue hover:underline text-xs"
+                    className="mt-2 text-brand-blue hover:underline text-xs"
                   >
                     Clear search
                   </button>
@@ -570,7 +570,7 @@ export const EpisodePage = () => {
       {/* Ad message */}
       <div className="bg-slate-100 dark:bg-[#1a1a2e] mb-6 p-3 text-center text-xs text-gray-500 dark:text-gray-400">
         <p className="text-sm text-gray-900 dark:text-white font-bold">Watch Now</p>
-        <p>Watch the latest episodes of your favorite anime series here. Enjoy high-quality streaming and a wide selection of genres.</p>
+        <p>Watch the latest episodes of your favorite Movie series here. Enjoy high-quality streaming and a wide selection of genres.</p>
       </div>
 
       {/* Main grid for layout */}
@@ -583,7 +583,7 @@ export const EpisodePage = () => {
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-4 gap-3 sm:gap-4">
               {recommendedSeries.slice(0, 8).map((series, index) => (
                 <div key={index} className="group">
-                  <Link to={`/anime/${generateSlug(series.title)}`} className="block">
+                  <Link to={`/Movie/${generateSlug(series.title)}`} className="block">
                     <div className="relative rounded overflow-hidden mb-2 shadow-md hover:shadow-lg transition-shadow">
                     <img
                       src={series.image}
@@ -597,7 +597,7 @@ export const EpisodePage = () => {
                       )}
                       <div className="absolute inset-0 bg-black bg-opacity-20 group-hover:bg-opacity-10 transition-all duration-300"></div>
                     </div>
-                    <h3 className="text-gray-900 dark:text-white text-xs sm:text-sm font-medium group-hover:text-donghua-blue line-clamp-2 leading-tight">
+                    <h3 className="text-gray-900 dark:text-white text-xs sm:text-sm font-medium group-hover:text-brand-blue line-clamp-2 leading-tight">
                     {series.title}
                   </h3>
                 </Link>
@@ -616,7 +616,7 @@ export const EpisodePage = () => {
         <div className="lg:w-1/3">
           {/* Search section */}
           <div className="bg-slate-100 dark:bg-[#1a1a2e] rounded p-4 mb-6">
-            <h2 className="text-base font-bold text-gray-900 dark:text-white mb-4">SEARCH YOUR ANIME HERE</h2>
+            <h2 className="text-base font-bold text-gray-900 dark:text-white mb-4">SEARCH YOUR Movie HERE</h2>
             <select
               className="w-full bg-gray-100 dark:bg-[#13131f] text-gray-900 dark:text-white border border-gray-200 dark:border-gray-800 rounded py-2 px-3 mb-4 text-xs sm:text-sm"
               value={category}
@@ -683,7 +683,7 @@ export const EpisodePage = () => {
 
             <button
               onClick={handleFilterSearch}
-              className="w-full bg-donghua-blue hover:bg-blue-600 text-white py-1.5 rounded flex items-center justify-center text-sm"
+              className="w-full bg-brand-blue hover:bg-blue-600 text-white py-1.5 rounded flex items-center justify-center text-sm"
             >
               <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" viewBox="0 0 20 20" fill="currentColor">
                 <path fillRule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clipRule="evenodd" />
@@ -698,7 +698,7 @@ export const EpisodePage = () => {
             <div className="space-y-3">
               {recommendedSeries.slice(0, 4).map((series, index) => (
                 <div key={index} className="flex space-x-3">
-                  <Link to={`/anime/${generateSlug(series.title)}`} className="flex-shrink-0 w-16">
+                  <Link to={`/Movie/${generateSlug(series.title)}`} className="flex-shrink-0 w-16">
                     <img
                       src={series.image}
                       alt={series.title}
@@ -707,8 +707,8 @@ export const EpisodePage = () => {
                   </Link>
                   <div>
                     <Link
-                      to={`/anime/${generateSlug(series.title)}`}
-                      className="text-gray-900 dark:text-white text-xs font-medium hover:text-donghua-blue line-clamp-2"
+                      to={`/Movie/${generateSlug(series.title)}`}
+                      className="text-gray-900 dark:text-white text-xs font-medium hover:text-brand-blue line-clamp-2"
                     >
                       {series.title}
                     </Link>
@@ -725,7 +725,7 @@ export const EpisodePage = () => {
       </div>
 
       {statusNotice && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[80] bg-white dark:bg-[#1a1a2e] border border-donghua-blue/60 text-gray-900 dark:text-white px-4 py-2 rounded-lg text-xs sm:text-sm shadow-xl">
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-[80] bg-white dark:bg-[#1a1a2e] border border-brand-blue/60 text-gray-900 dark:text-white px-4 py-2 rounded-lg text-xs sm:text-sm shadow-xl">
           {statusNotice}
         </div>
       )}

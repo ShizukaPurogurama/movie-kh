@@ -82,7 +82,7 @@ export const LatestReleasesPage = () => {
       <div className="mb-6">
         <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-2">Latest Releases</h1>
         <nav className="text-sm text-gray-400">
-          <Link to="/" className="hover:text-donghua-blue">Home</Link>
+          <Link to="/" className="hover:text-brand-blue">Home</Link>
           <span className="mx-2">/</span>
           <span className="text-gray-900 dark:text-white">Latest Releases</span>
         </nav>
@@ -93,7 +93,7 @@ export const LatestReleasesPage = () => {
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value as 'date' | 'title')}
-          className="bg-slate-100 dark:bg-[#1a1a2e] text-gray-900 dark:text-white px-4 py-2 rounded-lg border border-gray-300 dark:border-donghua-border focus:outline-none focus:border-donghua-blue text-xs sm:text-sm"
+          className="bg-slate-100 dark:bg-[#1a1a2e] text-gray-900 dark:text-white px-4 py-2 rounded-lg border border-gray-300 dark:border-brand-border focus:outline-none focus:border-brand-blue text-xs sm:text-sm"
         >
           <option value="date">Latest Updated</option>
           <option value="title">A-Z</option>
@@ -102,7 +102,7 @@ export const LatestReleasesPage = () => {
         <select
           value={filterType}
           onChange={(e) => setFilterType(e.target.value)}
-          className="bg-slate-100 dark:bg-[#1a1a2e] text-gray-900 dark:text-white px-4 py-2 rounded-lg border border-gray-300 dark:border-donghua-border focus:outline-none focus:border-donghua-blue text-xs sm:text-sm"
+          className="bg-slate-100 dark:bg-[#1a1a2e] text-gray-900 dark:text-white px-4 py-2 rounded-lg border border-gray-300 dark:border-brand-border focus:outline-none focus:border-brand-blue text-xs sm:text-sm"
         >
           <option value="all">All Types</option>
           {uniqueTypes.map(type => (
@@ -121,7 +121,7 @@ export const LatestReleasesPage = () => {
         {filteredSeries.map((series) => (
           <Link
             key={series.seriesId}
-            to={`/anime/${generateSlug(series.title)}`}
+            to={`/Movie/${generateSlug(series.title)}`}
             className="bg-slate-100 dark:bg-[#1a1a2e] rounded-lg overflow-hidden hover:bg-slate-200 dark:hover:bg-[#2f2f4c] transition-colors duration-200 group"
           >
             <div className="relative aspect-[2/3]">
@@ -143,7 +143,7 @@ export const LatestReleasesPage = () => {
               )}
             </div>
             <div className="p-3">
-              <h3 className="text-gray-900 dark:text-white text-sm font-medium line-clamp-2 group-hover:text-donghua-blue transition-colors">
+              <h3 className="text-gray-900 dark:text-white text-sm font-medium line-clamp-2 group-hover:text-brand-blue transition-colors">
                 {series.title}
               </h3>
               <div className="flex items-center justify-between text-[11px]">

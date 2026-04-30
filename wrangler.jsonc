@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "anime-donghua-website-github",
+  "name": "msk-star-movie-website",
   "compatibility_date": "2025-04-23",
   "compatibility_flags": ["nodejs_compat"],
   "assets": {

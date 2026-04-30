@@ -6,7 +6,7 @@ import {
   getWatchHistory,
 } from '../lib/watchHistory';
 
-export const AnimeHistoryPage = () => {
+export const MovieHistoryPage = () => {
   const [viewedSeries, setViewedSeries] = useState<ViewedSeries[]>([]);
   const [showInfo, setShowInfo] = useState(true);
 
@@ -23,11 +23,11 @@ export const AnimeHistoryPage = () => {
     <div className="container mx-auto px-4 py-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Anime History</h1>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Movie History</h1>
         <nav className="text-sm text-gray-400">
-          <Link to="/" className="hover:text-donghua-blue">Home</Link>
+          <Link to="/" className="hover:text-brand-blue">Home</Link>
           <span className="mx-2">/</span>
-          <span className="text-gray-900 dark:text-white">Anime History</span>
+          <span className="text-gray-900 dark:text-white">Movie History</span>
         </nav>
       </div>
 
@@ -44,13 +44,13 @@ export const AnimeHistoryPage = () => {
               </svg>
             </button>
             <div className="flex items-start">
-              <svg className="w-6 h-6 text-donghua-blue mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-6 h-6 text-brand-blue mr-3 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">About Anime History</h3>
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">About Movie History</h3>
                 <p className="text-gray-400">
-                  This page shows your recently viewed anime series. The history is automatically saved in your browser and will be cleared after 2 days. 
+                  This page shows your recently viewed Movie series. The history is automatically saved in your browser and will be cleared after 2 days. 
                   You can manually clear your history using the button below.
                 </p>
               </div>
@@ -79,7 +79,7 @@ export const AnimeHistoryPage = () => {
               {viewedSeries.map((series) => (
                 <Link
                   key={series.id}
-                  to={`/anime/${series.slug}`}
+                  to={`/Movie/${series.slug}`}
                   className="bg-slate-100 dark:bg-[#1a1a2e] rounded-lg overflow-hidden hover:transform hover:scale-105 transition-transform duration-200"
                 >
                   <div className="aspect-video relative">
@@ -107,13 +107,13 @@ export const AnimeHistoryPage = () => {
               </svg>
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No History Yet</h2>
               <p className="text-gray-400 mb-6">
-                Your recently viewed anime series will appear here. Start watching some anime!
+                Your recently viewed Movie series will appear here. Start watching some Movie!
               </p>
               <Link
                 to="/"
-                className="inline-block bg-donghua-blue text-white px-6 py-3 rounded-lg hover:bg-donghua-darkblue transition-colors duration-200"
+                className="inline-block bg-brand-blue text-white px-6 py-3 rounded-lg hover:bg-brand-darkblue transition-colors duration-200"
               >
-                Browse Anime
+                Browse Movie
               </Link>
             </div>
           </div>

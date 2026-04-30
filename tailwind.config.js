@@ -10,7 +10,7 @@ module.exports = {
         sm: "calc(var(--radius) - 4px)",
       },
       colors: {
-        donghua: {
+        brand: {
           darkbg: '#161520',
           cardbg: '#1c1a25',
           border: '#2f2e4c',

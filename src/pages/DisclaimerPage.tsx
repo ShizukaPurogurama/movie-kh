@@ -1,3 +1,4 @@
+import { siteConfig } from '../config/site';
 import { Link } from 'react-router-dom';
 
 export const DisclaimerPage = () => {
@@ -7,7 +8,7 @@ export const DisclaimerPage = () => {
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Disclaimer</h1>
         <nav className="text-sm text-gray-400">
-          <Link to="/" className="hover:text-donghua-blue">Home</Link>
+          <Link to="/" className="hover:text-brand-blue">Home</Link>
           <span className="mx-2">/</span>
           <span className="text-gray-900 dark:text-white">Disclaimer</span>
         </nav>
@@ -24,7 +25,7 @@ export const DisclaimerPage = () => {
             <section className="mb-8">
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">1. Website Disclaimer</h2>
               <p className="text-gray-600 dark:text-gray-300">
-                The information provided on KH-DONGHUA is for general informational and entertainment purposes only. All content on this website is provided in good faith, however, we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the website.
+                The information provided on {siteConfig.name} is for general informational and entertainment purposes only. All content on this website is provided in good faith, however, we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the website.
               </p>
             </section>
 
@@ -52,7 +53,7 @@ export const DisclaimerPage = () => {
             <section className="mb-8">
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">5. "Use at Your Own Risk" Disclaimer</h2>
               <p className="text-gray-600 dark:text-gray-300">
-                All information on this website is provided "as is," with no guarantee of completeness, accuracy, timeliness, or of the results obtained from the use of this information, and without warranty of any kind, express or implied. In no event will KH-DONGHUA, or its partners, employees, or agents, be liable to you or anyone else for any decision made or action taken in reliance on the information on this website.
+                All information on this website is provided "as is," with no guarantee of completeness, accuracy, timeliness, or of the results obtained from the use of this information, and without warranty of any kind, express or implied. In no event will {siteConfig.name}, or its partners, employees, or agents, be liable to you or anyone else for any decision made or action taken in reliance on the information on this website.
               </p>
             </section>
 
@@ -66,14 +67,14 @@ export const DisclaimerPage = () => {
             <section className="mb-8">
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">7. Errors and Omissions Disclaimer</h2>
               <p className="text-gray-600 dark:text-gray-300">
-                While we have made every attempt to ensure that the information contained on this website is correct and reliable, KH-DONGHUA is not responsible for any errors or omissions, or for the results obtained from the use of this information. All information on this website is provided "as is," with no guarantee of completeness, accuracy, timeliness, or of the results obtained from the use of this information.
+                While we have made every attempt to ensure that the information contained on this website is correct and reliable, {siteConfig.name} is not responsible for any errors or omissions, or for the results obtained from the use of this information. All information on this website is provided "as is," with no guarantee of completeness, accuracy, timeliness, or of the results obtained from the use of this information.
               </p>
             </section>
 
             <section className="mb-8">
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">8. Views Expressed Disclaimer</h2>
               <p className="text-gray-600 dark:text-gray-300">
-                The views and opinions expressed in user comments, forum posts, and other user-generated content on this website are solely those of their respective contributors and do not necessarily reflect the official policy or position of KH-DONGHUA. Any content provided by our users is of their opinion and is not intended to malign any religion, ethnic group, club, organization, company, individual, or anyone or anything.
+                The views and opinions expressed in user comments, forum posts, and other user-generated content on this website are solely those of their respective contributors and do not necessarily reflect the official policy or position of {siteConfig.name}. Any content provided by our users is of their opinion and is not intended to malign any religion, ethnic group, club, organization, company, individual, or anyone or anything.
               </p>
             </section>
 
@@ -81,8 +82,8 @@ export const DisclaimerPage = () => {
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">9. Contact Us</h2>
               <p className="text-gray-600 dark:text-gray-300">
                 If you have any questions about this Disclaimer, please contact us at{' '}
-                <a href="mailto:support@kh-donghua.in" className="text-donghua-blue hover:underline">
-                  support@kh-donghua.in
+                <a href="mailto:support@{siteConfig.name}.in" className="text-brand-blue hover:underline">
+                  support@{siteConfig.name}.in
                 </a>
               </p>
             </section>

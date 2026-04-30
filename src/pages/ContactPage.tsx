@@ -1,3 +1,4 @@
+import { siteConfig } from '../config/site';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -28,7 +29,7 @@ export const ContactPage = () => {
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Contact Us</h1>
         <nav className="text-sm text-gray-400">
-          <Link to="/" className="hover:text-donghua-blue">Home</Link>
+          <Link to="/" className="hover:text-brand-blue">Home</Link>
           <span className="mx-2">/</span>
           <span className="text-gray-900 dark:text-white">Contact</span>
         </nav>
@@ -41,16 +42,16 @@ export const ContactPage = () => {
           <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">Get in Touch</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-4 bg-donghua-blue rounded-full flex items-center justify-center">
+              <div className="w-12 h-12 mx-auto mb-4 bg-brand-blue rounded-full flex items-center justify-center">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
               <h3 className="text-gray-900 dark:text-white font-medium mb-2">Email</h3>
-              <p className="text-gray-500 dark:text-gray-400 text-sm">support@kh-donghua.in</p>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">support@{siteConfig.name}.in</p>
             </div>
             <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-4 bg-donghua-blue rounded-full flex items-center justify-center">
+              <div className="w-12 h-12 mx-auto mb-4 bg-brand-blue rounded-full flex items-center justify-center">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
                 </svg>
@@ -59,7 +60,7 @@ export const ContactPage = () => {
               <p className="text-gray-500 dark:text-gray-400 text-sm">Join our Discord server</p>
             </div>
             <div className="text-center">
-              <div className="w-12 h-12 mx-auto mb-4 bg-donghua-blue rounded-full flex items-center justify-center">
+              <div className="w-12 h-12 mx-auto mb-4 bg-brand-blue rounded-full flex items-center justify-center">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -85,7 +86,7 @@ export const ContactPage = () => {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full bg-gray-100 dark:bg-[#13131f] border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-2 text-gray-900 dark:text-white focus:outline-none focus:border-donghua-blue"
+                  className="w-full bg-gray-100 dark:bg-[#13131f] border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-2 text-gray-900 dark:text-white focus:outline-none focus:border-brand-blue"
                   required
                 />
               </div>
@@ -99,7 +100,7 @@ export const ContactPage = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full bg-gray-100 dark:bg-[#13131f] border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-2 text-gray-900 dark:text-white focus:outline-none focus:border-donghua-blue"
+                  className="w-full bg-gray-100 dark:bg-[#13131f] border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-2 text-gray-900 dark:text-white focus:outline-none focus:border-brand-blue"
                   required
                 />
               </div>
@@ -113,7 +114,7 @@ export const ContactPage = () => {
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
-                className="w-full bg-gray-100 dark:bg-[#13131f] border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-2 text-gray-900 dark:text-white focus:outline-none focus:border-donghua-blue"
+                className="w-full bg-gray-100 dark:bg-[#13131f] border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-2 text-gray-900 dark:text-white focus:outline-none focus:border-brand-blue"
                 required
               >
                 <option value="">Select a subject</option>
@@ -134,14 +135,14 @@ export const ContactPage = () => {
                 value={formData.message}
                 onChange={handleChange}
                 rows={6}
-                className="w-full bg-gray-100 dark:bg-[#13131f] border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-2 text-gray-900 dark:text-white focus:outline-none focus:border-donghua-blue"
+                className="w-full bg-gray-100 dark:bg-[#13131f] border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-2 text-gray-900 dark:text-white focus:outline-none focus:border-brand-blue"
                 required
               ></textarea>
             </div>
             <div>
               <button
                 type="submit"
-                className="w-full bg-donghua-blue hover:bg-blue-600 text-white font-medium py-3 rounded-lg transition-colors duration-200"
+                className="w-full bg-brand-blue hover:bg-blue-600 text-white font-medium py-3 rounded-lg transition-colors duration-200"
               >
                 Send Message
               </button>

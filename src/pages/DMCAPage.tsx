@@ -1,3 +1,4 @@
+import { siteConfig } from '../config/site';
 import { Link } from 'react-router-dom';
 
 export const DMCAPage = () => {
@@ -7,7 +8,7 @@ export const DMCAPage = () => {
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">DMCA Policy</h1>
         <nav className="text-sm text-gray-400">
-          <Link to="/" className="hover:text-donghua-blue">Home</Link>
+          <Link to="/" className="hover:text-brand-blue">Home</Link>
           <span className="mx-2">/</span>
           <span className="text-gray-900 dark:text-white">DMCA Policy</span>
         </nav>
@@ -24,7 +25,7 @@ export const DMCAPage = () => {
             <section className="mb-8">
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">DMCA Notice & Takedown Policy</h2>
               <p className="text-gray-600 dark:text-gray-300">
-                KH-DONGHUA respects the intellectual property rights of others and expects its users to do the same. In accordance with the Digital Millennium Copyright Act of 1998, the text of which may be found on the U.S. Copyright Office website at http://www.copyright.gov/legislation/dmca.pdf, KH-DONGHUA will respond expeditiously to claims of copyright infringement committed using the KH-DONGHUA website that are reported to our Designated Copyright Agent identified in the sample notice below.
+                {siteConfig.name} respects the intellectual property rights of others and expects its users to do the same. In accordance with the Digital Millennium Copyright Act of 1998, the text of which may be found on the U.S. Copyright Office website at http://www.copyright.gov/legislation/dmca.pdf, {siteConfig.name} will respond expeditiously to claims of copyright infringement committed using the {siteConfig.name} website that are reported to our Designated Copyright Agent identified in the sample notice below.
               </p>
             </section>
 
@@ -63,8 +64,8 @@ export const DMCAPage = () => {
                 DMCA notices and counter-notices can be sent to our designated copyright agent at:
               </p>
               <div className="bg-gray-100 dark:bg-[#13131f] rounded-lg p-4 mt-4 text-gray-600 dark:text-gray-300">
-                <p>Copyright Agent - KH-DONGHUA</p>
-                <p>Email: dmca@kh-donghua.in</p>
+                <p>Copyright Agent - {siteConfig.name}</p>
+                <p>Email: dmca@{siteConfig.name}.in</p>
               </div>
             </section>
 
@@ -91,7 +92,7 @@ export const DMCAPage = () => {
             <section className="mb-8">
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">7. Modifications to Policy</h2>
               <p className="text-gray-600 dark:text-gray-300">
-                KH-DONGHUA reserves the right to modify this DMCA Policy at any time. We will notify users of any changes by updating the "Last Updated" date at the top of this page. Continued use of our website following any changes indicates acceptance of those changes.
+                {siteConfig.name} reserves the right to modify this DMCA Policy at any time. We will notify users of any changes by updating the "Last Updated" date at the top of this page. Continued use of our website following any changes indicates acceptance of those changes.
               </p>
             </section>
 
@@ -99,14 +100,14 @@ export const DMCAPage = () => {
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">Contact Information</h2>
               <p className="text-gray-600 dark:text-gray-300">
                 DMCA Notice should be sent to our designated agent at:{' '}
-                <a href="mailto:dmca@kh-donghua.in" className="text-donghua-blue hover:underline">
-                  dmca@kh-donghua.in
+                <a href="mailto:dmca@{siteConfig.name}.in" className="text-brand-blue hover:underline">
+                  dmca@{siteConfig.name}.in
                 </a>
               </p>
               <p className="text-gray-600 dark:text-gray-300 mt-4">
                 For general inquiries, please contact us at:{' '}
-                <a href="mailto:support@kh-donghua.in" className="text-donghua-blue hover:underline">
-                  support@kh-donghua.in
+                <a href="mailto:support@{siteConfig.name}.in" className="text-brand-blue hover:underline">
+                  support@{siteConfig.name}.in
                 </a>
               </p>
             </section>

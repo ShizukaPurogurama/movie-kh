@@ -1,3 +1,4 @@
+import { siteConfig } from '../config/site';
 import { Link } from 'react-router-dom';
 
 export const PrivacyPolicyPage = () => {
@@ -7,7 +8,7 @@ export const PrivacyPolicyPage = () => {
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Privacy Policy</h1>
         <nav className="text-sm text-gray-400">
-          <Link to="/" className="hover:text-donghua-blue">Home</Link>
+          <Link to="/" className="hover:text-brand-blue">Home</Link>
           <span className="mx-2">/</span>
           <span className="text-gray-900 dark:text-white">Privacy Policy</span>
         </nav>
@@ -24,7 +25,7 @@ export const PrivacyPolicyPage = () => {
             <section className="mb-8">
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">1. Introduction</h2>
               <p className="text-gray-600 dark:text-gray-300">
-                Welcome to KH-DONGHUA. We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, and share your information when you use our website and services.
+                Welcome to {siteConfig.name}. We are committed to protecting your personal information and your right to privacy. This Privacy Policy explains how we collect, use, and share your information when you use our website and services.
               </p>
             </section>
 
@@ -114,8 +115,8 @@ export const PrivacyPolicyPage = () => {
               <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">10. Contact Us</h2>
               <p className="text-gray-600 dark:text-gray-300">
                 If you have any questions about this Privacy Policy, please contact us at{' '}
-                <a href="mailto:support@kh-donghua.in" className="text-donghua-blue hover:underline">
-                  support@kh-donghua.in
+                <a href="mailto:support@{siteConfig.name}.in" className="text-brand-blue hover:underline">
+                  support@{siteConfig.name}.in
                 </a>
               </p>
             </section>

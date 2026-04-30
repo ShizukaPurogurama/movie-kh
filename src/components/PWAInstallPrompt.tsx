@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import PWAUtils from '../lib/pwaUtils';
+import { siteConfig } from '../config/site';
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>;
@@ -83,15 +84,16 @@ export const PWAInstallPrompt = () => {
   return (
     <div className="fixed bottom-4 left-4 right-4 md:left-auto md:right-4 md:w-80 bg-white dark:bg-[#1a1a2e] border border-[#3aa9d7] rounded-lg p-4 shadow-lg z-50 animate-slide-up">
       <div className="flex items-start gap-3">
-        <img 
-          src="/kh-donghua-logo.png" 
-          alt="KH-DONGHUA" 
-          className="w-10 h-10 rounded-lg flex-shrink-0"
-        />
-        <div className="flex-1">
-          <h3 className="text-gray-900 dark:text-white font-semibold text-sm mb-1">
-            {installMessage.title}
-          </h3>
+            <img 
+              src={siteConfig.logoPath} 
+              alt={siteConfig.name} 
+              className="w-12 h-12 rounded-xl object-cover shadow-sm"
+              loading="lazy"
+            />
+            <div className="flex-1 min-w-0">
+              <h3 className="font-semibold text-gray-900 dark:text-white text-base leading-tight truncate">
+                {installMessage.title}
+              </h3>
           <p className="text-gray-600 dark:text-gray-300 text-xs mb-3">
             {installMessage.message}
           </p>

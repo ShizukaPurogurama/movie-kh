@@ -17,25 +17,24 @@ import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { DisclaimerPage } from './pages/DisclaimerPage';
 import { DMCAPage } from './pages/DMCAPage';
 import { BookmarksPage } from './pages/BookmarksPage';
-import { AnimeHistoryPage } from './pages/AnimeHistoryPage';
+import { MovieHistoryPage } from './pages/MovieHistoryPage';
 import { SearchResultsPage } from './pages/SearchResultsPage';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-
-const BASE_URL = 'https://website-donghua.site';
+import { siteConfig } from './config/site';
 
 function DefaultMeta() {
   const location = useLocation();
-  const canonical = `${BASE_URL}${location.pathname}${location.search}`;
+  const canonical = `${siteConfig.url}${location.pathname}${location.search}`;
   return (
     <Helmet>
-      <title>KH-DONGHUA — Watch Chinese Donghua Anime Online Free</title>
-      <meta name="description" content="Watch Chinese Donghua anime free in English sub. Latest releases, popular series, and movies. Mobile-friendly streaming." />
+      <title>{siteConfig.name}</title>
+      <meta name="description" content={siteConfig.description} />
       <link rel="canonical" href={canonical} />
       <meta property="og:url" content={canonical} />
-      <meta property="og:title" content="KH-DONGHUA — Watch Chinese Donghua Anime Online Free" />
-      <meta property="og:description" content="Latest Donghua episodes and movies. Stream free with English sub." />
-      <meta property="og:image" content="/kh-donghua-logo.png" />
+      <meta property="og:title" content={siteConfig.name} />
+      <meta property="og:description" content={siteConfig.description} />
+      <meta property="og:image" content={siteConfig.logoPath} />
     </Helmet>
   );
 }
@@ -74,7 +73,7 @@ function App() {
 
     // Preload critical resources
     PWAUtils.preloadResources([
-      '/kh-donghua-logo.png',
+      siteConfig.logoPath,
       '/manifest.webmanifest'
     ]);
   }, []);
@@ -87,7 +86,7 @@ function App() {
 
   return (
     <Router>
-      <div className="min-h-screen bg-[#dde3ea] dark:bg-donghua-darkbg text-gray-900 dark:text-white">
+      <div className="min-h-screen bg-[#dde3ea] dark:bg-brand-darkbg text-gray-900 dark:text-white">
   <DefaultMeta />
         <Header darkMode={darkMode} toggleDarkMode={toggleDarkMode} />
         <main className="main-container py-4">
@@ -95,7 +94,7 @@ function App() {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/renegade-immortal-xian-ni-episode-81" element={<EpisodePage />} />
-              <Route path="/anime/:slug" element={<SeriesDetailPage />} />
+              <Route path="/Movie/:slug" element={<SeriesDetailPage />} />
               <Route path="/latest-releases" element={<LatestReleasesPage />} />
               <Route path="/newest" element={<NewSeriesPage />} />
               <Route path="/popular-series" element={<PopularSeriesPage />} />
@@ -107,7 +106,7 @@ function App() {
               <Route path="/dmca" element={<DMCAPage />} />
               <Route path="/az-lists" element={<Navigate to="/latest-releases" replace />} />
               <Route path="/bookmarks" element={<BookmarksPage />} />
-              <Route path="/anime-histroy" element={<AnimeHistoryPage />} />
+              <Route path="/Movie-histroy" element={<MovieHistoryPage />} />
               <Route path="/search" element={<SearchResultsPage />} />
               <Route path="/:slug" element={<EpisodePage />} />
               <Route path="*" element={<NotFoundPage />} />

@@ -1,10 +1,10 @@
-const CACHE_NAME = 'kh-donghua-v3';
-const STATIC_CACHE = 'kh-donghua-static-v3';
-const DYNAMIC_CACHE = 'kh-donghua-dynamic-v3';
+const CACHE_NAME = 'MSK-Star-v3';
+const STATIC_CACHE = 'MSK-Star-static-v3';
+const DYNAMIC_CACHE = 'MSK-Star-dynamic-v3';
 
 const urlsToCache = [
   '/',
-  '/kh-donghua-logo.png',
+  '/logo.png',
   '/manifest.webmanifest',
   '/offline.html'
 ];
@@ -163,7 +163,7 @@ self.addEventListener('message', (event) => {
     caches.keys().then((cacheNames) => {
       return Promise.all(
         cacheNames.map((cacheName) => {
-          if (cacheName.startsWith('kh-donghua-dynamic')) {
+          if (cacheName.startsWith('MSK-Star-dynamic')) {
             return caches.delete(cacheName);
           }
         })
@@ -214,8 +214,8 @@ self.addEventListener('push', (event) => {
     const data = event.data.json();
     const options = {
       body: data.body,
-      icon: '/kh-donghua-logo.png',
-      badge: '/kh-donghua-logo.png',
+      icon: '/logo.png',
+      badge: '/logo.png',
       data: {
         url: data.url || '/'
       }

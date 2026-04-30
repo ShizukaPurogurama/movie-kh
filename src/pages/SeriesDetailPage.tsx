@@ -103,7 +103,7 @@ export const SeriesDetailPage = () => {
         <meta property="og:title" content={`${currentSeries.title} — Watch Online Free`} />
         <meta property="og:description" content={currentSeries.description.slice(0, 200)} />
         <meta property="og:image" content={currentSeries.image} />
-        <link rel="canonical" href={`https://website-donghua.site${location.pathname}`} />
+        <link rel="canonical" href={`https://website-movie.site${location.pathname}`} />
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'TVSeries',
@@ -117,8 +117,8 @@ export const SeriesDetailPage = () => {
       </Helmet>
       {/* Breadcrumb navigation */}
       <nav className="text-xs text-gray-400 mb-6">
-        <Link to="/" className="hover:text-donghua-blue">Home</Link> {' > '}
-        <span className="text-donghua-blue">{currentSeries.title}</span>
+        <Link to="/" className="hover:text-brand-blue">Home</Link> {' > '}
+        <span className="text-brand-blue">{currentSeries.title}</span>
       </nav>
 
       {/* Series header */}
@@ -215,7 +215,7 @@ export const SeriesDetailPage = () => {
             onClick={() => setActiveTab('episodes')}
             className={`px-4 py-2 text-sm font-medium ${
               activeTab === 'episodes'
-                ? 'text-donghua-blue border-b-2 border-donghua-blue'
+                ? 'text-brand-blue border-b-2 border-brand-blue'
                 : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
             }`}
           >
@@ -225,7 +225,7 @@ export const SeriesDetailPage = () => {
             onClick={() => setActiveTab('info')}
             className={`px-4 py-2 text-sm font-medium ${
               activeTab === 'info'
-                ? 'text-donghua-blue border-b-2 border-donghua-blue'
+                ? 'text-brand-blue border-b-2 border-brand-blue'
                 : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
             }`}
           >
@@ -255,7 +255,7 @@ export const SeriesDetailPage = () => {
           </div>
         ) : (
           <div className="bg-slate-100 dark:bg-[#1a1a2e] rounded-lg p-8 text-center">
-            <div className="w-16 h-16 mx-auto mb-4 text-donghua-blue">
+            <div className="w-16 h-16 mx-auto mb-4 text-brand-blue">
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
               </svg>

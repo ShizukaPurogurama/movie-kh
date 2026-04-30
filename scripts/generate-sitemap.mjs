@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
 
-const BASE_URL = process.env.SITE_URL || 'https://website-donghua.site';
+const BASE_URL = process.env.SITE_URL || 'https://msk-star.com';
 
 // Static routes in the app
 const staticRoutes = [
@@ -24,7 +24,7 @@ const staticRoutes = [
   '/disclaimer',
   '/dmca',
   '/bookmarks',
-  '/anime-histroy',
+  '/Movie-histroy',
   '/search'
 ];
 
@@ -58,7 +58,7 @@ function buildUrls() {
   const titles = loadSeriesTitles();
   titles.forEach((t) => {
     const seriesSlug = slugify(t);
-    urls.add(`/anime/${seriesSlug}`);
+    urls.add(`/movie/${seriesSlug}`);
     // Also add an episode URL heuristic for discovery
     urls.add(`/${seriesSlug}-episode-1`);
   });

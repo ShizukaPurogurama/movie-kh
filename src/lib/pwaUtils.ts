@@ -43,20 +43,20 @@ export const PWAUtils = {
       };
     } else if (PWAUtils.isAndroid()) {
       return {
-        title: 'Install KH-DONGHUA App',
+        title: 'Install MSK-Star App',
         message: 'Install our app for faster access and offline viewing!',
         buttonText: 'Install'
       };
     } else if (PWAUtils.isHuawei()) {
       return {
         title: 'Add to Desktop',
-        message: 'Add KH-DONGHUA to your desktop for quick access!',
+        message: 'Add MSK-Star to your desktop for quick access!',
         buttonText: 'Add'
       };
     } else {
       return {
         title: 'Install App',
-        message: 'Install KH-DONGHUA for a better experience!',
+        message: 'Install MSK-Star for a better experience!',
         buttonText: 'Install'
       };
     }

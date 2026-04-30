@@ -11,7 +11,7 @@ export const DonationPage = () => {
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Support Us</h1>
         <nav className="text-sm text-gray-400">
-          <Link to="/" className="hover:text-donghua-blue">Home</Link>
+          <Link to="/" className="hover:text-brand-blue">Home</Link>
           <span className="mx-2">/</span>
           <span className="text-gray-900 dark:text-white">Donate</span>
         </nav>
@@ -21,7 +21,7 @@ export const DonationPage = () => {
       <div className="max-w-4xl mx-auto">
         {/* Description */}
         <div className="bg-slate-100 dark:bg-[#1a1a2e] rounded-lg p-6 mb-8">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">Support Our Anime Community!</h2>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">Support Our Movie Community!</h2>
           <p className="text-gray-600 dark:text-gray-300 mb-6">
             We know ads aren't everyone's favorite, and we feel the same way. But maintaining this site requires time and money. 
             If you enjoy what we offer, your support would mean a lot to us!
@@ -37,7 +37,7 @@ export const DonationPage = () => {
                   onClick={() => setSelectedAmount(amount)}
                   className={`px-6 py-2 rounded-lg transition-colors duration-200 ${
                     selectedAmount === amount
-                      ? 'bg-donghua-blue text-white'
+                      ? 'bg-brand-blue text-white'
                       : 'bg-gray-100 dark:bg-[#13131f] text-gray-500 dark:text-gray-400 hover:bg-slate-200 dark:hover:bg-[#2f2f4c] hover:text-gray-900 dark:hover:text-white'
                   }`}
                 >
@@ -48,7 +48,7 @@ export const DonationPage = () => {
                 onClick={() => setSelectedAmount(0)}
                 className={`px-6 py-2 rounded-lg transition-colors duration-200 ${
                   selectedAmount === 0
-                    ? 'bg-donghua-blue text-white'
+                    ? 'bg-brand-blue text-white'
                     : 'bg-gray-100 dark:bg-[#13131f] text-gray-500 dark:text-gray-400 hover:bg-slate-200 dark:hover:bg-[#2f2f4c] hover:text-gray-900 dark:hover:text-white'
                 }`}
               >

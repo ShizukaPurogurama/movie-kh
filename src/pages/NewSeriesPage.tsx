@@ -52,7 +52,7 @@ export const NewSeriesPage = () => {
       <div className="mb-6">
         <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-2">New Series</h1>
         <nav className="text-sm text-gray-400">
-          <Link to="/" className="hover:text-donghua-blue">Home</Link>
+          <Link to="/" className="hover:text-brand-blue">Home</Link>
           <span className="mx-2">/</span>
           <span className="text-gray-900 dark:text-white">New Series</span>
         </nav>
@@ -63,7 +63,7 @@ export const NewSeriesPage = () => {
         <select
           value={order}
           onChange={(e) => setOrder(e.target.value as 'created-desc' | 'title-asc')}
-          className="bg-slate-100 dark:bg-[#1a1a2e] text-gray-900 dark:text-white px-4 py-2 rounded-lg border border-gray-300 dark:border-donghua-border focus:outline-none focus:border-donghua-blue text-xs sm:text-sm"
+          className="bg-slate-100 dark:bg-[#1a1a2e] text-gray-900 dark:text-white px-4 py-2 rounded-lg border border-gray-300 dark:border-brand-border focus:outline-none focus:border-brand-blue text-xs sm:text-sm"
         >
           <option value="created-desc">Newest First</option>
           <option value="title-asc">A-Z</option>
@@ -72,7 +72,7 @@ export const NewSeriesPage = () => {
         <select
           value={filterType}
           onChange={(e) => setFilterType(e.target.value)}
-          className="bg-slate-100 dark:bg-[#1a1a2e] text-gray-900 dark:text-white px-4 py-2 rounded-lg border border-gray-300 dark:border-donghua-border focus:outline-none focus:border-donghua-blue text-xs sm:text-sm"
+          className="bg-slate-100 dark:bg-[#1a1a2e] text-gray-900 dark:text-white px-4 py-2 rounded-lg border border-gray-300 dark:border-brand-border focus:outline-none focus:border-brand-blue text-xs sm:text-sm"
         >
           <option value="all">All Types</option>
           {uniqueTypes.map(type => (
@@ -86,7 +86,7 @@ export const NewSeriesPage = () => {
         {filteredAndSorted.map(series => (
           <Link
             key={series.seriesId}
-            to={`/anime/${generateSlug(series.title)}`}
+            to={`/Movie/${generateSlug(series.title)}`}
             className="bg-slate-100 dark:bg-[#1a1a2e] rounded-lg overflow-hidden hover:bg-slate-200 dark:hover:bg-[#2f2f4c] transition-colors duration-200 group"
           >
             <div className="relative aspect-[2/3]">
@@ -99,7 +99,7 @@ export const NewSeriesPage = () => {
               )}
             </div>
             <div className="p-3">
-              <h3 className="text-gray-900 dark:text-white text-sm font-medium line-clamp-2 group-hover:text-donghua-blue">
+              <h3 className="text-gray-900 dark:text-white text-sm font-medium line-clamp-2 group-hover:text-brand-blue">
                 {series.title}
               </h3>
               <div className="text-[11px] text-gray-400 mt-1 truncate">

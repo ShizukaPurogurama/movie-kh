@@ -1,3 +1,4 @@
+import { siteConfig } from '../config/site';
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useAllSeries } from '../hooks/useFirebaseData';
@@ -80,15 +81,15 @@ export const SearchResultsPage = () => {
   return (
     <div className="main-container py-8">
       <Helmet>
-        <title>{query ? `Search: ${query} — KH-DONGHUA` : 'Search — KH-DONGHUA'}</title>
-        <meta name="description" content={query ? `Search results for ${query} on KH-DONGHUA. Find Donghua series and movies.` : 'Search Donghua series and movies on KH-DONGHUA.'} />
+        <title>{query ? `Search: ${query} — {siteConfig.name}` : 'Search — {siteConfig.name}'}</title>
+        <meta name="description" content={query ? `Search results for ${query} on {siteConfig.name}. Find movie series and movies.` : 'Search movie series and movies on {siteConfig.name}.'} />
         {!query && <meta name="robots" content="noindex,follow" />}
       </Helmet>
       {/* Header */}
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Search Results</h1>
         <nav className="text-sm text-gray-400">
-          <Link to="/" className="hover:text-donghua-blue">Home</Link>
+          <Link to="/" className="hover:text-brand-blue">Home</Link>
           <span className="mx-2">/</span>
           <span className="text-gray-900 dark:text-white">Search Results</span>
         </nav>
@@ -110,7 +111,7 @@ export const SearchResultsPage = () => {
         {searchResults.map((series) => (
           <Link
             key={series.seriesId}
-            to={`/anime/${generateSlug(series.title)}`}
+            to={`/Movie/${generateSlug(series.title)}`}
             className="bg-slate-100 dark:bg-[#1a1a2e] rounded-lg overflow-hidden hover:bg-slate-200 dark:hover:bg-[#2f2f4c] transition-colors duration-200 group"
           >
             <div className="relative aspect-[2/3]">
@@ -132,7 +133,7 @@ export const SearchResultsPage = () => {
               )}
             </div>
             <div className="p-3">
-              <h3 className="text-gray-900 dark:text-white font-medium line-clamp-2 mb-1 group-hover:text-donghua-blue transition-colors">
+              <h3 className="text-gray-900 dark:text-white font-medium line-clamp-2 mb-1 group-hover:text-brand-blue transition-colors">
                 {series.title}
               </h3>
               <div className="flex items-center justify-between text-xs">
@@ -158,13 +159,13 @@ export const SearchResultsPage = () => {
           </svg>
           <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No Results Found</h3>
           <p className="text-gray-400 mb-6">
-            We couldn't find any anime matching your search. Try different keywords or check out our latest releases.
+            We couldn't find any Movie matching your search. Try different keywords or check out our latest releases.
           </p>
           <Link
             to="/"
-            className="inline-block bg-donghua-blue text-white px-6 py-3 rounded-lg hover:bg-donghua-darkblue transition-colors duration-200"
+            className="inline-block bg-brand-blue text-white px-6 py-3 rounded-lg hover:bg-brand-darkblue transition-colors duration-200"
           >
-            Browse All Anime
+            Browse All Movie
           </Link>
         </div>
       )}

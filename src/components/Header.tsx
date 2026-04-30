@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { PWAInstallButton } from './PWAInstallButton';
+import { siteConfig } from '../config/site';
 
 interface HeaderProps {
   darkMode: boolean;
@@ -32,16 +33,16 @@ export const Header = ({ darkMode, toggleDarkMode }: HeaderProps) => {
         <div className="main-container flex items-center justify-between">
           <Link to="/" className="flex items-center gap-3 min-w-0 flex-1">
             <img
-              src="/kh-donghua-logo.png"
-              alt="KH-DONGHUA"
+              src={siteConfig.logoPath}
+              alt={siteConfig.name}
               width={120}
               height={32}
               decoding="async"
               className="h-8 w-auto"
             />
             <div className="min-w-0">
-              <span className="block truncate text-base sm:text-lg font-bold text-donghua-blue tracking-wide">KH-DONGHUA</span>
-              <p className="hidden sm:block text-xs text-gray-500 dark:text-gray-400 leading-none">Watch Anime &amp; Donghua Online Free</p>
+              <span className="block truncate text-base sm:text-lg font-bold text-brand-blue tracking-wide">{siteConfig.name}</span>
+              <p className="hidden sm:block text-xs text-gray-500 dark:text-gray-400 leading-none">{siteConfig.description.substring(0, 50)}...</p>
             </div>
           </Link>
 
@@ -85,14 +86,14 @@ export const Header = ({ darkMode, toggleDarkMode }: HeaderProps) => {
                   <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"></path>
                 </svg>
               </Link>
-              <Link to="/anime-histroy" className="text-gray-700 dark:text-white hover:text-[#3aa9d7] text-sm">
-                Anime Histroy
+              <Link to="/Movie-histroy" className="text-gray-700 dark:text-white hover:text-[#3aa9d7] text-sm">
+                Movie Histroy
               </Link>
               <Link to="/network/tencent" className="text-gray-700 dark:text-white hover:text-[#3aa9d7] text-sm">
-                Tencent Anime
+                Tencent Movie
               </Link>
               <Link to="/network/youku" className="text-gray-700 dark:text-white hover:text-[#3aa9d7] text-sm">
-                YouKu Anime
+                YouKu Movie
               </Link>
               <Link to="/az-lists" className="text-gray-700 dark:text-white hover:text-[#3aa9d7] text-sm">
                 AZ Lists
@@ -133,7 +134,7 @@ export const Header = ({ darkMode, toggleDarkMode }: HeaderProps) => {
                 />
                 <button
                   type="submit"
-                  className="bg-donghua-blue hover:bg-blue-600 text-white px-2 py-1 rounded text-sm md:text-xs flex items-center flex-shrink-0"
+                  className="bg-brand-blue hover:bg-blue-600 text-white px-2 py-1 rounded text-sm md:text-xs flex items-center flex-shrink-0"
                 >
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
@@ -190,14 +191,14 @@ export const Header = ({ darkMode, toggleDarkMode }: HeaderProps) => {
           <Link to="/donation-page" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-sm">
             Donation Page
           </Link>
-          <Link to="/anime-histroy" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-sm">
-            Anime Histroy
+          <Link to="/Movie-histroy" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-sm">
+            Movie Histroy
           </Link>
           <Link to="/network/tencent" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-sm">
-            Tencent Anime
+            Tencent Movie
           </Link>
           <Link to="/network/youku" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-sm">
-            YouKu Anime
+            YouKu Movie
           </Link>
           <Link to="/az-lists" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-sm">
             AZ Lists

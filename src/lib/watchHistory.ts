@@ -6,7 +6,7 @@ export interface ViewedSeries {
   timestamp: number;
 }
 
-const WATCH_HISTORY_STORAGE_KEY = 'anime_history';
+const WATCH_HISTORY_STORAGE_KEY = 'Movie_history';
 const WATCH_HISTORY_TTL_MS = 2 * 24 * 60 * 60 * 1000;
 const MAX_WATCH_HISTORY_ITEMS = 10;
 
