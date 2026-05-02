@@ -56,6 +56,12 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* Force Khmer font when the html lang is Khmer */
+html[lang="km"] body,
+html[lang="km"] * {
+  font-family: 'Kantumruy Pro', 'Imprima', Arial, Helvetica, sans-serif !important;
+}
+
 .dark body {
   background-color: #121218;
   color: #fff;

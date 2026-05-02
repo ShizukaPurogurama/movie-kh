@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAllSeries } from '../hooks/useFirebaseData';
 import { Spinner } from '../components/Spinner';
 import { generateSlug } from '../lib/firebase';
 import { compareSeriesByTitleAsc, compareSeriesByUpdatedDesc } from '../lib/sorting';
 
 export const PopularSeriesPage = () => {
+  const { t } = useTranslation();
   const { series: allSeries, loading, error } = useAllSeries();
   const [order, setOrder] = useState<'updated-desc' | 'title-asc'>('updated-desc');
   const [genre, setGenre] = useState<string>('all');
@@ -50,11 +52,11 @@ export const PopularSeriesPage = () => {
     <div className="main-container">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-2">Popular Series</h1>
+        <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-2">{t('pages.popular.title')}</h1>
         <nav className="text-sm text-gray-400">
-          <Link to="/" className="hover:text-brand-blue">Home</Link>
+          <Link to="/" className="hover:text-brand-blue">{t('nav.home')}</Link>
           <span className="mx-2">/</span>
-          <span className="text-gray-900 dark:text-white">Popular Series</span>
+          <span className="text-gray-900 dark:text-white">{t('pages.popular.title')}</span>
         </nav>
       </div>
 
@@ -65,7 +67,7 @@ export const PopularSeriesPage = () => {
           onChange={(e) => setOrder(e.target.value as 'updated-desc' | 'title-asc')}
           className="bg-slate-100 dark:bg-[#1a1a2e] text-gray-900 dark:text-white px-4 py-2 rounded-lg border border-gray-300 dark:border-brand-border focus:outline-none focus:border-brand-blue text-xs sm:text-sm"
         >
-          <option value="updated-desc">Recently Updated</option>
+          <option value="updated-desc">{t('pages.episode.descending')}</option>
           <option value="title-asc">A-Z</option>
         </select>
 

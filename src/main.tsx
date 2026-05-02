@@ -1,6 +1,8 @@
 import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 import "./index.css";
+import "./i18n";
+import i18n from "./i18n";
 import App from "./App.tsx";
 
 // Suppress benign third-party iframe script errors (e.g. Streamtape) from cluttering the console
@@ -13,6 +15,15 @@ window.addEventListener('error', (event) => {
     event.preventDefault();
   }
 });
+
+// Set HTML lang attribute based on i18n language
+function updateHtmlLang() {
+  document.documentElement.lang = i18n.language;
+}
+// Initial set
+updateHtmlLang();
+// Update when language changes
+i18n.on('languageChanged', updateHtmlLang);
 
 (function () {
   const stored = localStorage.getItem("theme");

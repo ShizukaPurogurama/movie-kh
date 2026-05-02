@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { PWAInstallButton } from './PWAInstallButton';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import { siteConfig } from '../config/site';
 
 interface HeaderProps {
@@ -12,6 +14,8 @@ export const Header = ({ darkMode, toggleDarkMode }: HeaderProps) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const navigate = useNavigate();
+
+  const { t } = useTranslation();
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -49,12 +53,13 @@ export const Header = ({ darkMode, toggleDarkMode }: HeaderProps) => {
           <div className="flex items-center space-x-2 flex-shrink-0">
             <PWAInstallButton className="hidden sm:flex" showRefresh={true} />
             <div className="hidden md:flex items-center space-x-4 text-sm">
-              <Link to="/about-us" className="text-gray-700 dark:text-white hover:text-[#3aa9d7]">About Us</Link>
-              <Link to="/contact-us" className="text-gray-700 dark:text-white hover:text-[#3aa9d7]">Contact Us</Link>
-              <Link to="/privacy-policy" className="text-gray-700 dark:text-white hover:text-[#3aa9d7]">Privacy Policy</Link>
-              <Link to="/disclaimer" className="text-gray-700 dark:text-white hover:text-[#3aa9d7]">Disclaimer</Link>
-              <Link to="/dmca" className="text-gray-700 dark:text-white hover:text-[#3aa9d7]">DMCA</Link>
+              <Link to="/about-us" className="text-gray-700 dark:text-white hover:text-[#3aa9d7]">{t('footer.about')}</Link>
+              <Link to="/contact-us" className="text-gray-700 dark:text-white hover:text-[#3aa9d7]">{t('footer.contact')}</Link>
+              <Link to="/privacy-policy" className="text-gray-700 dark:text-white hover:text-[#3aa9d7]">{t('footer.privacy')}</Link>
+              <Link to="/disclaimer" className="text-gray-700 dark:text-white hover:text-[#3aa9d7]">{t('footer.disclaimer')}</Link>
+              <Link to="/dmca" className="text-gray-700 dark:text-white hover:text-[#3aa9d7]">{t('footer.dmca')}</Link>
             </div>
+            <LanguageSwitcher />
             <button
               onClick={toggleDarkMode}
               className="p-1 rounded-full bg-gray-200 dark:bg-[#2f2f4c] hover:bg-[#3aa9d7] hover:text-white transition-colors"
@@ -78,28 +83,19 @@ export const Header = ({ darkMode, toggleDarkMode }: HeaderProps) => {
           <div className="flex items-center justify-between">
             <div className="hidden md:flex space-x-6">
               <Link to="/" className="text-gray-700 dark:text-white hover:text-[#3aa9d7] text-sm">
-                Home
+                {t('nav.home')}
               </Link>
               <Link to="/donation-page" className="text-gray-700 dark:text-white hover:text-[#3aa9d7] flex items-center text-sm">
-                Donation Page
+                {t('footer.donate')}
                 <svg className="h-4 w-4 ml-1 text-[#ba2c38]" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                   <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"></path>
                 </svg>
               </Link>
               <Link to="/Movie-histroy" className="text-gray-700 dark:text-white hover:text-[#3aa9d7] text-sm">
-                Movie Histroy
-              </Link>
-              <Link to="/network/tencent" className="text-gray-700 dark:text-white hover:text-[#3aa9d7] text-sm">
-                Tencent Movie
-              </Link>
-              <Link to="/network/youku" className="text-gray-700 dark:text-white hover:text-[#3aa9d7] text-sm">
-                YouKu Movie
-              </Link>
-              <Link to="/az-lists" className="text-gray-700 dark:text-white hover:text-[#3aa9d7] text-sm">
-                AZ Lists
+                {t('nav.history')}
               </Link>
               <Link to="/bookmarks" className="text-gray-700 dark:text-white hover:text-[#3aa9d7] text-sm">
-                Bookmarks
+                {t('nav.bookmarks')}
               </Link>
             </div>
 
@@ -186,26 +182,18 @@ export const Header = ({ darkMode, toggleDarkMode }: HeaderProps) => {
       {isMenuOpen && (
         <div className="md:hidden bg-[#e8edf2] dark:bg-[#17171f] border-t border-gray-200 dark:border-[#2f2f4c] p-4 space-y-2">
           <Link to="/" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-sm">
-            Home
+            {t('nav.home')}
           </Link>
           <Link to="/donation-page" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-sm">
-            Donation Page
+            {t('footer.donate')}
           </Link>
           <Link to="/Movie-histroy" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-sm">
-            Movie Histroy
-          </Link>
-          <Link to="/network/tencent" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-sm">
-            Tencent Movie
-          </Link>
-          <Link to="/network/youku" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-sm">
-            YouKu Movie
-          </Link>
-          <Link to="/az-lists" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-sm">
-            AZ Lists
+            {t('nav.history')}
           </Link>
           <Link to="/bookmarks" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-sm">
-            Bookmarks
+            {t('nav.bookmarks')}
           </Link>
+          <div className="py-2"><LanguageSwitcher /></div>
           <PWAInstallButton 
             variant="menu-item" 
             showRefresh={true}
@@ -213,18 +201,18 @@ export const Header = ({ darkMode, toggleDarkMode }: HeaderProps) => {
             className="border-t border-gray-200 dark:border-[#2f2f4c] pt-2 mt-2"
           />
           <div className="border-t border-gray-200 dark:border-[#2f2f4c] pt-2 space-y-2 mt-2">
-            <Link to="/about-us" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-xs">About Us</Link>
-            <Link to="/contact-us" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-xs">Contact Us</Link>
-            <Link to="/privacy-policy" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-xs">Privacy Policy</Link>
-            <Link to="/disclaimer" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-xs">Disclaimer</Link>
-            <Link to="/dmca" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-xs">DMCA</Link>
+            <Link to="/about-us" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-xs">{t('footer.about')}</Link>
+            <Link to="/contact-us" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-xs">{t('footer.contact')}</Link>
+            <Link to="/privacy-policy" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-xs">{t('footer.privacy')}</Link>
+            <Link to="/disclaimer" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-xs">{t('footer.disclaimer')}</Link>
+            <Link to="/dmca" onClick={() => setIsMenuOpen(false)} className="block text-gray-700 dark:text-white hover:text-[#3aa9d7] py-1 text-xs">{t('footer.dmca')}</Link>
           </div>
         </div>
       )}
 
-      <div className="bg-[#e2e8f0] dark:bg-[#17171f] py-2 text-xs text-center text-gray-600 dark:text-gray-300">
-        We know ads aren't everyone's favorite, and we feel the same way. But maintaining this site requires time and money. If you enjoy what we offer, your support would mean a lot to us!
-      </div>
+        <div className="bg-[#e2e8f0] dark:bg-[#17171f] py-2 text-xs text-center text-gray-600 dark:text-gray-300">
+          {t('header.adNotice')}
+        </div>
     </header>
   );
 };

@@ -1,6 +1,7 @@
 import { siteConfig } from '../config/site';
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAllSeries } from '../hooks/useFirebaseData';
 import { Spinner } from '../components/Spinner';
 import { generateSlug } from '../lib/firebase';
@@ -12,6 +13,7 @@ import {
 } from '../lib/sorting';
 
 export const SearchResultsPage = () => {
+  const { t } = useTranslation();
   const [searchParams] = useSearchParams();
   const query = searchParams.get('q') || '';
   const genre = searchParams.get('genre') || 'all';
@@ -87,11 +89,11 @@ export const SearchResultsPage = () => {
       </Helmet>
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Search Results</h1>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{t('pages.search.title')}</h1>
         <nav className="text-sm text-gray-400">
-          <Link to="/" className="hover:text-brand-blue">Home</Link>
+          <Link to="/" className="hover:text-brand-blue">{t('nav.home')}</Link>
           <span className="mx-2">/</span>
-          <span className="text-gray-900 dark:text-white">Search Results</span>
+          <span className="text-gray-900 dark:text-white">{t('pages.search.title')}</span>
         </nav>
       </div>
 
@@ -157,15 +159,15 @@ export const SearchResultsPage = () => {
           <svg className="w-16 h-16 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
-          <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No Results Found</h3>
+          <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">{t('pages.search.title')}</h3>
           <p className="text-gray-400 mb-6">
-            We couldn't find any Movie matching your search. Try different keywords or check out our latest releases.
+            {t('pages.search.empty')}
           </p>
           <Link
             to="/"
             className="inline-block bg-brand-blue text-white px-6 py-3 rounded-lg hover:bg-brand-darkblue transition-colors duration-200"
           >
-            Browse All Movie
+            {t('pages.search.browseAll')}
           </Link>
         </div>
       )}

@@ -1,5 +1,6 @@
 import { Link, useParams, useLocation } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Spinner } from '../components/Spinner';
 import { useAllSeries, useSeriesById } from '../hooks/useFirebaseData';
 import { generateSlug, Series, Episode } from '../lib/firebase';
@@ -9,6 +10,7 @@ import { ViewedSeries, saveWatchHistoryEntry } from '../lib/watchHistory';
 export const SeriesDetailPage = () => {
   const { slug } = useParams<{ slug: string }>();
   const location = useLocation();
+  const { t } = useTranslation();
   const [matchingSeriesId, setMatchingSeriesId] = useState<string | number | null>(null);
   const [currentSeries, setCurrentSeries] = useState<Series | null>(null);
   const [episodes, setEpisodes] = useState<Episode[]>([]);
@@ -117,7 +119,7 @@ export const SeriesDetailPage = () => {
       </Helmet>
       {/* Breadcrumb navigation */}
       <nav className="text-xs text-gray-400 mb-6">
-        <Link to="/" className="hover:text-brand-blue">Home</Link> {' > '}
+        <Link to="/" className="hover:text-brand-blue">{t('nav.home')}</Link> {' > '}
         <span className="text-brand-blue">{currentSeries.title}</span>
       </nav>
 
@@ -219,7 +221,7 @@ export const SeriesDetailPage = () => {
                 : 'text-gray-500 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
             }`}
           >
-            Episodes
+            {t('pages.seriesDetail.episodes')}
           </button>
           <button
             onClick={() => setActiveTab('info')}
@@ -260,7 +262,7 @@ export const SeriesDetailPage = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
               </svg>
             </div>
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">Coming Soon!</h3>
+            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">{t('pages.seriesDetail.noEpisodes')}</h3>
             <p className="text-gray-400 mb-4">
               We're working on bringing you the episodes for {currentSeries.title}. 
               Please check back later.
@@ -306,7 +308,7 @@ export const SeriesDetailPage = () => {
               </div>
             </div>
             <div>
-              <h3 className="text-gray-900 dark:text-white font-medium mb-4">Genres</h3>
+              <h3 className="text-gray-900 dark:text-white font-medium mb-4">{t('pages.seriesDetail.genres')}</h3>
               <div className="flex flex-wrap gap-2">
                 {currentSeries.genres.map((genre, index) => (
                   <span

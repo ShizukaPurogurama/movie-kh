@@ -1,0 +1,188 @@
+{
+  "nav": {
+    "home": "Home",
+    "latest": "Latest",
+    "popular": "Popular",
+    "newest": "Newest",
+    "search": "Search",
+    "history": "History",
+    "bookmarks": "Bookmarks",
+    "donate": "Donate"
+  },
+  "header": {
+    "adNotice": "We know ads aren't everyone's favorite, and we feel the same way. But maintaining this site requires time and money. If you enjoy what we offer, your support would mean a lot to us!"
+  },
+  "footer": {
+    "about": "About Us",
+    "contact": "Contact Us",
+    "privacy": "Privacy Policy",
+    "disclaimer": "Disclaimer",
+    "dmca": "DMCA",
+    "donate": "Donate",
+    "installApp": "Install our app for better experience!",
+    "copyright": "Copyright © {{year}} {{name}} — {{text}}. All Rights Reserved",
+    "disclaimer_text": "Disclaimer: This site {{name}} does not store any files on its server. All contents are provided by non-affiliated third parties."
+  },
+  "home": {
+    "featured": "Featured Series",
+    "latestReleases": "Latest Releases",
+    "viewAll": "View All",
+    "popularSeries": "Popular Series",
+    "popularToday": "Popular Today",
+    "topMovies": "Top Movies",
+    "newSeries": "New Series",
+    "followUs": "Follow Us",
+    "joinWhatsapp": "Join WhatsApp Channel",
+    "joinTelegram": "Join Telegram"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "errorLoading": "Error loading content. Please try again later.",
+    "episodes": "Episodes",
+    "watch": "Watch Now",
+    "facebook": "Facebook",
+    "telegram": "Telegram",
+    "twitter": "Twitter",
+    "whatsapp": "WhatsApp",
+    "goBack": "Go Back",
+    "home": "Home"
+  },
+  "pages": {
+    "bookmarks": {
+      "title": "My Bookmarks",
+      "empty": "Your bookmarked movies will appear here. Start bookmarking your favorite series!",
+      "browse": "Browse Movies"
+    },
+    "history": {
+      "title": "Movie History",
+      "about": "About Movie History",
+      "description": "This page shows your recently viewed movie series. The history is automatically saved in your browser and will be cleared after 2 days.",
+      "empty": "Your recently viewed movie series will appear here. Start watching some movies!",
+      "browse": "Browse Movies",
+      "recentlyViewed": "Recently Viewed Series",
+      "clearHistory": "Clear History",
+      "noHistory": "No History Yet"
+    },
+    "latest": {
+      "title": "Latest Releases"
+    },
+    "popular": {
+      "title": "Popular Series"
+    },
+    "newest": {
+      "title": "New Series"
+    },
+    "search": {
+      "title": "Search Results for",
+      "empty": "We couldn't find any movies matching your search. Try different keywords or check out our latest releases.",
+      "browseAll": "Browse All Movies"
+    },
+    "notFound": {
+      "title": "404 - Page Not Found",
+      "description": "The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.",
+      "goHome": "Go to Homepage",
+      "browse": "Movie List"
+    },
+    "seriesDetail": {
+      "episodes": "Episodes",
+      "noEpisodes": "No episodes available yet.",
+      "genres": "Genres",
+      "share": "Share",
+      "bookmark": "Bookmark",
+      "information": "Information",
+      "status": "Status",
+      "type": "Type",
+      "country": "Country",
+      "season": "Season",
+      "rating": "Rating",
+      "releaseYear": "Release Year",
+      "description": "Description",
+      "details": "Details",
+      "comingSoon": "Coming Soon!",
+      "workingOnEpisodes": "We're working on bringing you the episodes for {{title}}. Please check back later.",
+      "expectedRelease": "Expected release: {{date}}",
+      "episodeNumber": "Episode {{number}}",
+      "unknown": "Unknown"
+    },
+    "episode": {
+      "server": "Select Video Server",
+      "prev": "Prev",
+      "next": "Next",
+      "episodeList": "Episode List",
+      "searchHere": "SEARCH YOUR MOVIE HERE",
+      "watchLatest": "Watch the latest episodes of your favorite movie series here. Enjoy high-quality streaming and a wide selection of genres.",
+      "noEpisodesFound": "No episodes found",
+      "searchEpisodes": "Search episodes...",
+      "ascending": "Episode: Ascending (1 → Latest)",
+      "descending": "Episode: Descending (Latest → 1)",
+      "clearSearch": "Clear search",
+      "popularToday": "Popular Today"
+    },
+    "about": {
+      "title": "About Us",
+      "ourMission": "Our Mission",
+      "missionText": "At {{name}}, we're passionate about bringing the best Chinese animation (movie) to viewers worldwide. Our mission is to create a dedicated platform where fans can discover, watch, and discuss their favorite movie series in high quality with reliable English subtitles.",
+      "qualityContent": "Quality Content",
+      "qualityDesc": "High-quality streams with professional subtitles",
+      "communityFirst": "Community First",
+      "communityDesc": "Building a vibrant movie community",
+      "fastUpdates": "Fast Updates",
+      "fastUpdatesDesc": "Quick releases of new episodes",
+      "whatWeOffer": "What We Offer",
+      "extensiveLibrary": "Extensive Library",
+      "extensiveLibraryDesc": "Access to a wide range of movie series, from classic favorites to the latest releases.",
+      "hdStreaming": "HD Streaming",
+      "hdStreamingDesc": "High-definition video quality with multiple server options for smooth playback.",
+      "regularUpdates": "Regular Updates",
+      "regularUpdatesDesc": "New episodes added as soon as they're available with English subtitles.",
+      "ourStory": "Our Story",
+      "storyText1": "Founded by passionate movie enthusiasts, {{name}} began as a small project to share Chinese animation with the world. Today, we've grown into a thriving community of fans who share our love for movie.",
+      "storyText2": "Our team works tirelessly to bring you the latest and best movie content, ensuring high-quality translations and a seamless viewing experience. We believe in the power of animation to bridge cultural gaps and bring people together."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "breadcrumb": "Contact",
+      "getInTouch": "Get in Touch",
+      "email": "Email",
+      "discord": "Discord",
+      "discordDesc": "Join our Discord server",
+      "faq": "FAQ",
+      "faqDesc": "Visit our FAQ section",
+      "sendMessage": "Send Us a Message",
+      "yourName": "Your Name",
+      "emailAddress": "Email Address",
+      "subject": "Subject",
+      "selectSubject": "Select a subject",
+      "generalInquiry": "General Inquiry",
+      "technicalSupport": "Technical Support",
+      "contentRequest": "Content Request",
+      "reportIssue": "Report an Issue",
+      "other": "Other",
+      "message": "Message",
+      "send": "Send Message",
+      "followUs": "Follow Us"
+    },
+    "donation": {
+      "title": "Donation Page",
+      "supportTitle": "Support Our Movie Community!",
+      "supportText": "Your support helps us maintain and improve our streaming service. We rely on donations to cover server costs, acquire content licenses, and provide the best viewing experience for our community.",
+      "whyDonate": "Why Donate?",
+      "serverCosts": "Server & Bandwidth Costs",
+      "serverCostsDesc": "Keeping our streaming servers fast and reliable",
+      "contentAcquisition": "Content Acquisition",
+      "contentAcquisitionDesc": "Licensing and acquiring new movie series",
+      "development": "Development & Maintenance",
+      "developmentDesc": "Improving website features and user experience",
+      "communityGrowth": "Community Growth",
+      "communityGrowthDesc": "Expanding our reach to more movie fans worldwide",
+      "paymentMethods": "Payment Methods",
+      "aba": "ABA Bank",
+      "abaDesc": "Direct bank transfer via ABA",
+      "wing": "Wing",
+      "wingDesc": "Send via Wing money transfer",
+      "thankYou": "Thank You for Your Support!",
+      "thankYouText": "Every contribution, no matter how small, makes a huge difference. We are incredibly grateful for your support!"
+    }
+  }
+}

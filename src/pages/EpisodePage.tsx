@@ -7,8 +7,10 @@ import { useEpisodePageData, useAllSeries } from '../hooks/useFirebaseData';
 import { generateSlug, Series, Episode } from '../lib/firebase';
 import VideoPlayer from '../components/VideoPlayer';
 import { Helmet } from 'react-helmet-async';
+import { useTranslation } from 'react-i18next';
 
 export const EpisodePage = () => {
+  const { t } = useTranslation();
   const { loading: videoLoading, startLoading, stopLoading } = useLoading(true, 800);
   const [videoLoaded, setVideoLoaded] = useState(false);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
@@ -337,21 +339,21 @@ export const EpisodePage = () => {
       )}
 
       {episodeData && (
-        <>
-          {/* Breadcrumb navigation */}
-          <nav className="text-xs text-gray-400 mb-3">
-            <Link to="/" className="hover:text-brand-blue">Home</Link> {' > '}
-            <Link to={`/Movie/${sanitizeForUrl(episodeData.seriesTitle)}`} className="hover:text-brand-blue">
-              {episodeData.seriesTitle}
-            </Link> {' > '}
-            <span className="text-brand-blue">Episode {episodeData.episodeNumber} English Sub</span>
-          </nav>
+          <>
+            {/* Breadcrumb navigation */}
+            <nav className="text-xs text-gray-400 mb-3">
+              <Link to="/" className="hover:text-brand-blue">{t('nav.home')}</Link> {' > '}
+              <Link to={`/Movie/${sanitizeForUrl(episodeData.seriesTitle)}`} className="hover:text-brand-blue">
+                {episodeData.seriesTitle}
+              </Link> {' > '}
+              <span className="text-brand-blue">{t('pages.seriesDetail.episodes')} {episodeData.episodeNumber} English Sub</span>
+            </nav>
 
       {/* Episode title and series info */}
-      <div className="mb-4">
-        <h1 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight">
-          {episodeData.seriesTitle} Episode {episodeData.episodeNumber} English Sub
-        </h1>
+        <div className="mb-4">
+          <h1 className="text-lg sm:text-xl lg:text-2xl font-bold text-gray-900 dark:text-white mb-3 leading-tight">
+            {episodeData.seriesTitle} {t('pages.seriesDetail.episodes')} {episodeData.episodeNumber} English Sub
+          </h1>
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex flex-col sm:flex-row gap-2">
             <a href="#" className="flex items-center justify-center gap-1 bg-[#25D366] px-3 py-2 rounded text-white text-xs sm:text-sm hover:bg-[#1da851] transition-colors">
@@ -454,7 +456,7 @@ export const EpisodePage = () => {
                 }}
                 value={currentServer || ''}
               >
-                <option value="">Select Video Server</option>
+                <option value="">{t('pages.episode.server')}</option>
                 {currentEpisode?.videoServer?.map(server => (
                   <option
                     key={server.serverId}

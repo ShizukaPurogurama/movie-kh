@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import {
   ViewedSeries,
   clearWatchHistory,
@@ -7,6 +8,7 @@ import {
 } from '../lib/watchHistory';
 
 export const MovieHistoryPage = () => {
+  const { t } = useTranslation();
   const [viewedSeries, setViewedSeries] = useState<ViewedSeries[]>([]);
   const [showInfo, setShowInfo] = useState(true);
 
@@ -23,11 +25,11 @@ export const MovieHistoryPage = () => {
     <div className="container mx-auto px-4 py-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Movie History</h1>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{t('pages.history.title')}</h1>
         <nav className="text-sm text-gray-400">
-          <Link to="/" className="hover:text-brand-blue">Home</Link>
+          <Link to="/" className="hover:text-brand-blue">{t('nav.home')}</Link>
           <span className="mx-2">/</span>
-          <span className="text-gray-900 dark:text-white">Movie History</span>
+          <span className="text-gray-900 dark:text-white">{t('pages.history.title')}</span>
         </nav>
       </div>
 
@@ -48,10 +50,9 @@ export const MovieHistoryPage = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
               <div>
-                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">About Movie History</h3>
+                <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">{t('pages.history.about')}</h3>
                 <p className="text-gray-400">
-                  This page shows your recently viewed Movie series. The history is automatically saved in your browser and will be cleared after 2 days. 
-                  You can manually clear your history using the button below.
+                  {t('pages.history.description')}
                 </p>
               </div>
             </div>
@@ -105,15 +106,15 @@ export const MovieHistoryPage = () => {
               <svg className="w-16 h-16 mx-auto mb-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">No History Yet</h2>
+              <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">{t('pages.history.title')}</h2>
               <p className="text-gray-400 mb-6">
-                Your recently viewed Movie series will appear here. Start watching some Movie!
+                {t('pages.history.empty')}
               </p>
               <Link
                 to="/"
                 className="inline-block bg-brand-blue text-white px-6 py-3 rounded-lg hover:bg-brand-darkblue transition-colors duration-200"
               >
-                Browse Movie
+                {t('pages.history.browse')}
               </Link>
             </div>
           </div>

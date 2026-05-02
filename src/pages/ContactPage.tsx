@@ -1,8 +1,10 @@
 import { siteConfig } from '../config/site';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export const ContactPage = () => {
+  const { t } = useTranslation();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -27,11 +29,11 @@ export const ContactPage = () => {
     <div className="main-container py-8">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Contact Us</h1>
+        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">{t('pages.contact.title')}</h1>
         <nav className="text-sm text-gray-400">
-          <Link to="/" className="hover:text-brand-blue">Home</Link>
+          <Link to="/" className="hover:text-brand-blue">{t('nav.home')}</Link>
           <span className="mx-2">/</span>
-          <span className="text-gray-900 dark:text-white">Contact</span>
+          <span className="text-gray-900 dark:text-white">{t('pages.contact.breadcrumb')}</span>
         </nav>
       </div>
 
@@ -39,7 +41,7 @@ export const ContactPage = () => {
       <div className="max-w-4xl mx-auto">
         {/* Contact Info */}
         <div className="bg-slate-100 dark:bg-[#1a1a2e] rounded-lg p-6 mb-8">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">Get in Touch</h2>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">{t('pages.contact.getInTouch')}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
             <div className="text-center">
               <div className="w-12 h-12 mx-auto mb-4 bg-brand-blue rounded-full flex items-center justify-center">
@@ -47,7 +49,7 @@ export const ContactPage = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
               </div>
-              <h3 className="text-gray-900 dark:text-white font-medium mb-2">Email</h3>
+              <h3 className="text-gray-900 dark:text-white font-medium mb-2">{t('pages.contact.email')}</h3>
               <p className="text-gray-500 dark:text-gray-400 text-sm">support@{siteConfig.name}.in</p>
             </div>
             <div className="text-center">
@@ -56,8 +58,8 @@ export const ContactPage = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
                 </svg>
               </div>
-              <h3 className="text-gray-900 dark:text-white font-medium mb-2">Discord</h3>
-              <p className="text-gray-500 dark:text-gray-400 text-sm">Join our Discord server</p>
+              <h3 className="text-gray-900 dark:text-white font-medium mb-2">{t('pages.contact.discord')}</h3>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">{t('pages.contact.discordDesc')}</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 mx-auto mb-4 bg-brand-blue rounded-full flex items-center justify-center">
@@ -65,20 +67,20 @@ export const ContactPage = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h3 className="text-gray-900 dark:text-white font-medium mb-2">FAQ</h3>
-              <p className="text-gray-500 dark:text-gray-400 text-sm">Visit our FAQ section</p>
+              <h3 className="text-gray-900 dark:text-white font-medium mb-2">{t('pages.contact.faq')}</h3>
+              <p className="text-gray-500 dark:text-gray-400 text-sm">{t('pages.contact.faqDesc')}</p>
             </div>
           </div>
         </div>
 
         {/* Contact Form */}
         <div className="bg-slate-100 dark:bg-[#1a1a2e] rounded-lg p-6">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">Send Us a Message</h2>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">{t('pages.contact.sendMessage')}</h2>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
                 <label htmlFor="name" className="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-2">
-                  Your Name
+                  {t('pages.contact.yourName')}
                 </label>
                 <input
                   type="text"
@@ -92,7 +94,7 @@ export const ContactPage = () => {
               </div>
               <div>
                 <label htmlFor="email" className="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-2">
-                  Email Address
+                  {t('pages.contact.emailAddress')}
                 </label>
                 <input
                   type="email"
@@ -107,7 +109,7 @@ export const ContactPage = () => {
             </div>
             <div>
               <label htmlFor="subject" className="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-2">
-                Subject
+                {t('pages.contact.subject')}
               </label>
               <select
                 id="subject"
@@ -117,17 +119,17 @@ export const ContactPage = () => {
                 className="w-full bg-gray-100 dark:bg-[#13131f] border border-gray-200 dark:border-gray-700 rounded-lg px-4 py-2 text-gray-900 dark:text-white focus:outline-none focus:border-brand-blue"
                 required
               >
-                <option value="">Select a subject</option>
-                <option value="general">General Inquiry</option>
-                <option value="support">Technical Support</option>
-                <option value="content">Content Request</option>
-                <option value="report">Report an Issue</option>
-                <option value="other">Other</option>
+                <option value="">{t('pages.contact.selectSubject')}</option>
+                <option value="general">{t('pages.contact.generalInquiry')}</option>
+                <option value="support">{t('pages.contact.technicalSupport')}</option>
+                <option value="content">{t('pages.contact.contentRequest')}</option>
+                <option value="report">{t('pages.contact.reportIssue')}</option>
+                <option value="other">{t('pages.contact.other')}</option>
               </select>
             </div>
             <div>
               <label htmlFor="message" className="block text-sm font-medium text-gray-600 dark:text-gray-300 mb-2">
-                Message
+                {t('pages.contact.message')}
               </label>
               <textarea
                 id="message"
@@ -144,7 +146,7 @@ export const ContactPage = () => {
                 type="submit"
                 className="w-full bg-brand-blue hover:bg-blue-600 text-white font-medium py-3 rounded-lg transition-colors duration-200"
               >
-                Send Message
+                {t('pages.contact.send')}
               </button>
             </div>
           </form>
@@ -152,7 +154,7 @@ export const ContactPage = () => {
 
         {/* Social Links */}
         <div className="mt-8 bg-slate-100 dark:bg-[#1a1a2e] rounded-lg p-6">
-          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">Follow Us</h2>
+          <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">{t('pages.contact.followUs')}</h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
             <a
               href="https://discord.gg/your-server"

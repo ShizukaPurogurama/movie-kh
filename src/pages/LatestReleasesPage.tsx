@@ -1,11 +1,13 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAllSeries } from '../hooks/useFirebaseData';
 import { Spinner } from '../components/Spinner';
 import { generateSlug, fetchEpisodesBySeries } from '../lib/firebase';
 import { compareSeriesByTitleAsc, compareSeriesByUpdatedDesc } from '../lib/sorting';
 
 export const LatestReleasesPage = () => {
+  const { t } = useTranslation();
   const [sortBy, setSortBy] = useState<'date' | 'title'>('date');
   const [filterType, setFilterType] = useState<string>('all');
   const [episodeCounts, setEpisodeCounts] = useState<Record<string | number, number>>({});
@@ -80,11 +82,11 @@ export const LatestReleasesPage = () => {
     <div className="main-container py-8">
       {/* Header */}
       <div className="mb-6">
-        <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-2">Latest Releases</h1>
+        <h1 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-2">{t('pages.latest.title')}</h1>
         <nav className="text-sm text-gray-400">
-          <Link to="/" className="hover:text-brand-blue">Home</Link>
+          <Link to="/" className="hover:text-brand-blue">{t('nav.home')}</Link>
           <span className="mx-2">/</span>
-          <span className="text-gray-900 dark:text-white">Latest Releases</span>
+          <span className="text-gray-900 dark:text-white">{t('pages.latest.title')}</span>
         </nav>
       </div>
 
@@ -95,7 +97,7 @@ export const LatestReleasesPage = () => {
           onChange={(e) => setSortBy(e.target.value as 'date' | 'title')}
           className="bg-slate-100 dark:bg-[#1a1a2e] text-gray-900 dark:text-white px-4 py-2 rounded-lg border border-gray-300 dark:border-brand-border focus:outline-none focus:border-brand-blue text-xs sm:text-sm"
         >
-          <option value="date">Latest Updated</option>
+          <option value="date">{t('pages.episode.descending')}</option>
           <option value="title">A-Z</option>
         </select>
 
@@ -104,7 +106,7 @@ export const LatestReleasesPage = () => {
           onChange={(e) => setFilterType(e.target.value)}
           className="bg-slate-100 dark:bg-[#1a1a2e] text-gray-900 dark:text-white px-4 py-2 rounded-lg border border-gray-300 dark:border-brand-border focus:outline-none focus:border-brand-blue text-xs sm:text-sm"
         >
-          <option value="all">All Types</option>
+          <option value="all">{t('common.loading')}</option>
           {uniqueTypes.map(type => (
             <option key={type} value={type}>{type}</option>
           ))}
@@ -147,9 +149,9 @@ export const LatestReleasesPage = () => {
                 {series.title}
               </h3>
               <div className="flex items-center justify-between text-[11px]">
-                <span className="text-gray-400">
-                  {episodeCounts[series.seriesId] || 0} Episodes
-                </span>
+          <span className="text-gray-400">
+            {episodeCounts[series.seriesId] || 0} {t('pages.seriesDetail.episodes')}
+          </span>
                 {series.badges[0]?.quality && (
                   <span className="bg-slate-200 dark:bg-[#2f2f4c] text-gray-800 dark:text-white px-1.5 py-0.5 rounded">
                     {series.badges[0].quality}
@@ -163,9 +165,9 @@ export const LatestReleasesPage = () => {
 
       {/* Empty state */}
       {filteredSeries.length === 0 && (
-        <div className="text-center py-12">
-          <p className="text-gray-400">No series found matching your criteria</p>
-        </div>
+      <div className="text-center py-12">
+        <p className="text-gray-400">{t('common.error')}</p>
+      </div>
       )}
     </div>
   );
